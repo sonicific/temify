@@ -1,0 +1,719 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopDeck — Launch-Ready Shopify Themes &amp; Prebuilt Stores</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a69fe7b67d902ae0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'light-primary': '#9D4300',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F97316',
+        'light-on-primary-container': '#582200',
+        'light-secondary': '#8F4D27',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDA77A',
+        'light-on-secondary-container': '#773A16',
+        'light-tertiary': '#006398',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00A2F4',
+        'light-on-tertiary-container': '#003554',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D2D9F4',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#FDDCCC',
+        'light-on-surface-variant': '#584237',
+        'light-outline': '#8C7164',
+        'light-outline-variant': '#E0C0B1',
+        'light-inverse-surface': '#283044',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#FFB690',
+        'dark-primary': '#FFB690',
+        'dark-on-primary': '#552100',
+        'dark-primary-container': '#F97316',
+        'dark-on-primary-container': '#582200',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#743814',
+        'dark-on-secondary-container': '#F9A477',
+        'dark-tertiary': '#93CCFF',
+        'dark-on-tertiary': '#003351',
+        'dark-tertiary-container': '#00A2F4',
+        'dark-on-tertiary-container': '#003554',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#584237',
+        'dark-on-surface-variant': '#C7D0EA',
+        'dark-outline': '#8990A8',
+        'dark-outline-variant': '#2D3449',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#9D4300',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface min-h-screen flex flex-col antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+      <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm">
+        <svg class="w-7 h-7 text-light-primary-container dark:text-dark-primary-container" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 3L25 9L14 15L3 9L14 3Z" fill="currentColor"></path>
+          <path d="M3 14.5L14 20.5L25 14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M3 19.5L14 25.5L25 19.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">ShopDeck</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary Navigation">
+        <a href="#themes" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Browse Themes</a>
+        <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">How It Works</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#custom-build" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Request Build</span>
+        </a>
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle color theme" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- Hero Showcase -->
+    <section class="max-w-7xl mx-auto px-page-margin pt-section pb-gutter-xl">
+      <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                Shopify Themes &amp; Stores for Sale
+              </h1>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+                Browse prebuilt Shopify OS 2.0 storefronts by niche—complete with curated products, mobile checkout styling, and 24-hour transfer—or request a custom build.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#themes" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span data-design-text-token="label-lg">Browse Themes</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#custom-build" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">design_services</span>
+                <span data-design-text-token="label-lg">Request Custom Build</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">verified</span>
+                  <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">40+</span>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Niche Themes</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">bolt</span>
+                  <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">24h</span>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Store Transfer</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">star</span>
+                  <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">4.9/5</span>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Buyer Rating</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="aspect-video w-full rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2ruNGm5a5WFkg5Eqzy2cODJYA5K8MGKor5pYPtLGlzCRFz5ZbIs4Acx4eOv9jt3XYPF0c6Px__SCCjRKzvPiSY157lMyNT7j1tyQhpriTA_aUNu416WHyloZWKXX9Wz2bt7P-vVowqrAnFNwYmDMrrpx1TtgqJqdMK1sNISg7ImIkfoFQpv3RaCPh--V4Ua7C2UDLjGmg3Qg3MctzzFnHMjdDwCp9gEHI5AT6EhupL0WYbLw14wsH" alt="ShopDeck Shopify storefront displayed on desktop and mobile devices" class="w-full h-full object-cover" data-stitch-original-src="44cf1e0431a4b40a===../../images/hero_showcase.jpg">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse Themes Catalog -->
+    <section id="themes" class="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Browse Themes</h2>
+            <span id="theme-count" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 themes</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Ready-to-launch Shopify storefronts with full theme files and demo product catalogs.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm w-full md:w-auto">
+          <div class="relative w-full sm:w-64">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="theme-search" type="search" placeholder="Search niche or theme..." aria-label="Search themes by niche or name" class="w-full h-11 pl-10 pr-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-dark-primary focus:border-dark-primary">
+          </div>
+
+          <div role="group" aria-label="View mode" class="h-11 inline-flex items-center p-1 gap-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0 self-start sm:self-auto">
+            <button id="view-grid-btn" type="button" onclick="setViewMode(&#39;grid&#39;)" aria-label="Grid view" title="Grid view" aria-pressed="true" class="w-9 h-full inline-flex items-center justify-center rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+            </button>
+            <button id="view-list-btn" type="button" onclick="setViewMode(&#39;list&#39;)" aria-label="List view" title="List view" aria-pressed="false" class="w-9 h-full inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_list</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter themes by category">
+        <button type="button" data-filter="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-chip inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">grid_view</span>
+          <span data-design-text-token="label-lg">All Themes</span>
+        </button>
+        <button type="button" data-filter="craft" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">palette</span>
+          <span data-design-text-token="label-lg">Home &amp; Craft</span>
+        </button>
+        <button type="button" data-filter="tech" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">devices</span>
+          <span data-design-text-token="label-lg">Tech &amp; Gadgets</span>
+        </button>
+        <button type="button" data-filter="gifts" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">card_giftcard</span>
+          <span data-design-text-token="label-lg">Gifts &amp; Beauty</span>
+        </button>
+        <button type="button" data-filter="sports" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">sports_tennis</span>
+          <span data-design-text-token="label-lg">Sports &amp; Gear</span>
+        </button>
+      </div>
+
+      <!-- Theme Cards Grid -->
+      <div id="theme-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+        <!-- Card 1: CrochetAura -->
+        <article data-category="craft" data-name="crochetaura crochet knitting craft" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="theme-card h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-dark-outline">
+          <div class="p-gutter-md pb-0">
+            <div class="aspect-video w-full rounded-md overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvhC0r_Y9RftwYOUgAb1jRCQiqQetg6gbciXr3PoATjWcU_ehdbOSFT1INi_ndTzSyPN7fzezABB6iLDDPnr-zefCGg59U9m6SqxV5sZ8qzfEBybHrxuwGThG1j9wW0i29ibD2aQWHOkkWSP5WdeW-n3tfbH9exwJ5qMeayXOWteyg2Iy6kM81ETrEC9Gn1NqRef9_K2MXiRPJ2_MxchZAF7M0iVFO8w9rOZ127zesZaJzJ_iEVt79" alt="CrochetAura Shopify theme preview" class="w-full h-full object-cover" data-stitch-original-src="fdb55a2acf4d2eac===../../images/theme_crochet.jpg">
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">CrochetAura</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Crochet &amp; Knitting</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shrink-0" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>New Theme</span>
+            </header>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant mt-auto">
+              <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-md">$89</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 products</span>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+            <button type="button" onclick="openPreviewModal(&#39;CrochetAura&#39;, &#39;Crochet &amp; Knitting&#39;, &#39;$89&#39;, &#39;../../images/theme_crochet.jpg&#39;, &#39;Warm editorial storefront tailored for handmade yarn, knitwear, and craft kits. Includes 5 pre-loaded product pages, lookbook grid, and mobile-first cart drawer.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Live Demo</span>
+            </button>
+            <button type="button" onclick="openPreviewModal(&#39;CrochetAura&#39;, &#39;Crochet &amp; Knitting&#39;, &#39;$89&#39;, &#39;../../images/theme_crochet.jpg&#39;, &#39;Warm editorial storefront tailored for handmade yarn, knitwear, and craft kits. Includes 5 pre-loaded product pages, lookbook grid, and mobile-first cart drawer.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+              <span data-design-text-token="label-lg">View Details</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2: Mobi Vista -->
+        <article data-category="tech" data-name="mobi vista mobile accessories tech gadgets" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="theme-card h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-dark-outline">
+          <div class="p-gutter-md pb-0">
+            <div class="aspect-video w-full rounded-md overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzxzGi8aT3l2YzirJW8mdJFB4QNsHtmXDn3exfz6SHtIivWDxiCJtrPlJEsHA357NazFgUPIehXHdIizC3JYk1gCxs6ZpwkJrXxQO336j-yPwKWXZwJ45xGl_PGGrWpQaA1zZ71lHy-ZztIDucIu72L8VylI7YLqDx3kajZ7RA7HQVv7OGOu24YaOKoYS4g9JMmMVCscdn4IpMExw27CAyWIKkVpe5fTR8Fx65Xq2bp09bbe0" alt="Mobi Vista Shopify theme preview" class="w-full h-full object-cover" data-stitch-original-src="c79c59301de842f8===../../images/theme_mobi.jpg">
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Mobi Vista</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Mobile Accessories</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shrink-0" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>New Theme</span>
+            </header>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant mt-auto">
+              <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-md">$89</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 products</span>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+            <button type="button" onclick="openPreviewModal(&#39;Mobi Vista&#39;, &#39;Mobile Accessories&#39;, &#39;$89&#39;, &#39;../../images/theme_mobi.jpg&#39;, &#39;High-contrast tech storefront designed for MagSafe chargers, cases, and cables. Features spec comparison blocks, upsell bundles, and fast checkout.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Live Demo</span>
+            </button>
+            <button type="button" onclick="openPreviewModal(&#39;Mobi Vista&#39;, &#39;Mobile Accessories&#39;, &#39;$89&#39;, &#39;../../images/theme_mobi.jpg&#39;, &#39;High-contrast tech storefront designed for MagSafe chargers, cases, and cables. Features spec comparison blocks, upsell bundles, and fast checkout.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+              <span data-design-text-token="label-lg">View Details</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 3: Heart Bloom -->
+        <article data-category="gifts" data-name="heart bloom romantic gifts boutique" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="theme-card h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-dark-outline">
+          <div class="p-gutter-md pb-0">
+            <div class="aspect-video w-full rounded-md overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpMCT2EFB6TE-0reaI1C4PgZnAzPSGsGV0_9oQiJxEKAluSAX-CL3RjDBiW1lm-13dfUQpdATJE8rL8_QKFofdyKzgPoZF8fVgNdlPT-lWXEtiUYXn0Fv83wnCD-KaBH5Bw9cXAGDg6njh7EXDQjaFk_MBp8uSajY1TXyHns--5ID6odKeG4sc0EbU3DcrzanuAINwC9ZZ7pYEkZvHNHtR4mjB8BfnT9x4klT6mg-Ltkg5ps1t" alt="Heart Bloom Shopify theme preview" class="w-full h-full object-cover" data-stitch-original-src="1d8e1336e9354c4e===../../images/theme_heart.jpg">
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Heart Bloom</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Romantic Gifts</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shrink-0" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary" aria-hidden="true"></span>First Sales</span>
+            </header>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant mt-auto">
+              <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-md">$149</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 orders</span>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+            <button type="button" onclick="openPreviewModal(&#39;Heart Bloom&#39;, &#39;Romantic Gifts&#39;, &#39;$149&#39;, &#39;../../images/theme_heart.jpg&#39;, &#39;Boutique gifting storefront with gift-note personalization, curated bundle builder, and verified initial order history ready for scale.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Live Demo</span>
+            </button>
+            <button type="button" onclick="openPreviewModal(&#39;Heart Bloom&#39;, &#39;Romantic Gifts&#39;, &#39;$149&#39;, &#39;../../images/theme_heart.jpg&#39;, &#39;Boutique gifting storefront with gift-note personalization, curated bundle builder, and verified initial order history ready for scale.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+              <span data-design-text-token="label-lg">View Details</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 4: Pickle Grip -->
+        <article data-category="sports" data-name="pickle grip pickleball gear sports" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="theme-card h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-dark-outline">
+          <div class="p-gutter-md pb-0">
+            <div class="aspect-video w-full rounded-md overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlbWCObnydpF62gGQ8LpAaOd53e1HLm0rbYyT5zJkF6nn_wZNeBHfrscswWQ2hz3osKP6EWBxe6jXTapZ9YUvXKkqWJSmj3hD4tG_361H8zVCN1Kxn43aUMv7QBJXpKlUH_GtBAOZn7M7fHxUblvWPuV1OYb6qGq42lrhq2jumHUxwl0F2RiFwkeO2h20Y1z6fS04fsayVFFRRSGEdq8ixVGgaDVp5ucHDZMwZlXmDvoYXh-cOqA" alt="Pickle Grip Shopify theme preview" class="w-full h-full object-cover" data-stitch-original-src="952be85a6c93c5f1===../../images/theme_pickle.jpg">
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Pickle Grip</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Pickleball Gear</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shrink-0" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>Early Sales</span>
+            </header>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant mt-auto">
+              <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-md">From $189</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 orders</span>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+            <button type="button" onclick="openPreviewModal(&#39;Pickle Grip&#39;, &#39;Pickleball Gear&#39;, &#39;From $189&#39;, &#39;../../images/theme_pickle.jpg&#39;, &#39;Athletic equipment theme built for paddles, court bags, and apparel. Includes variant grip-size selectors and early traction analytics.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Live Demo</span>
+            </button>
+            <button type="button" onclick="openPreviewModal(&#39;Pickle Grip&#39;, &#39;Pickleball Gear&#39;, &#39;From $189&#39;, &#39;../../images/theme_pickle.jpg&#39;, &#39;Athletic equipment theme built for paddles, court bags, and apparel. Includes variant grip-size selectors and early traction analytics.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+              <span data-design-text-token="label-lg">View Details</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 5: Veloce Brew -->
+        <article data-category="craft" data-name="veloce brew specialty coffee roastery" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="theme-card h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-dark-outline">
+          <div class="p-gutter-md pb-0">
+            <div class="aspect-video w-full rounded-md overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnezb5ImfZ5wKOexJTeJby_zh0SJ7J1n9k7EKzlb82TACAQYAVP9dcC0ZkzatQ4uZV76BFZiASosfBj-v8DSBf_IYIryJr3dv2F8Srf6QEwvdrH-RBaqopwOvOF6g-P9ml4VTDhuuW6oGuKXEutp-mA7UCL9J_I7tHZPww9Q0sHzRGisORhuBaPcJs9ykaGC8kZjAZ6cSNnhIUhvdTA1cxDuUA0c4WxOXss_XDU7RwPgBia_Otng" alt="Veloce Brew Shopify theme preview" class="w-full h-full object-cover" data-stitch-original-src="bc0c1710612a5b7f===../../images/theme_veloce.jpg">
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Veloce Brew</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Specialty Coffee</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shrink-0" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container" aria-hidden="true"></span>Best Seller</span>
+            </header>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant mt-auto">
+              <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-md">$119</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">8 products</span>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+            <button type="button" onclick="openPreviewModal(&#39;Veloce Brew&#39;, &#39;Specialty Coffee&#39;, &#39;$119&#39;, &#39;../../images/theme_veloce.jpg&#39;, &#39;Subscription-ready roastery theme with grind-size selectors, tasting-note badges, and recurring delivery widgets.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Live Demo</span>
+            </button>
+            <button type="button" onclick="openPreviewModal(&#39;Veloce Brew&#39;, &#39;Specialty Coffee&#39;, &#39;$119&#39;, &#39;../../images/theme_veloce.jpg&#39;, &#39;Subscription-ready roastery theme with grind-size selectors, tasting-note badges, and recurring delivery widgets.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+              <span data-design-text-token="label-lg">View Details</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 6: Lumina Skin -->
+        <article data-category="gifts" data-name="lumina skin clean skincare beauty" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="theme-card h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-dark-outline">
+          <div class="p-gutter-md pb-0">
+            <div class="aspect-video w-full rounded-md overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSr_Vtr09UX4K8gv-uIto-LDjscgfru0msT23DjEKY5Q_RWhvMqAP4QZ7gQpiZRsWoyKh3B8NHjMgJPhVka0c48ZRR6GLBRuI2m4qZMGcfbqmty1cso6pgCMGrDxyEIAHUPGrmYfDV498Zl-YGPMDmGdvVjFxu6iishde0UN3u62ARSzk7UuSRegy4ULC1UinCc63T5jnCyCMWvO7Sjt5TP3JT3x1PI306pLVGE9mi5D91glzlDw" alt="Lumina Skin Shopify theme preview" class="w-full h-full object-cover" data-stitch-original-src="5dc6d5d170288e7d===../../images/theme_lumina.jpg">
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Lumina Skin</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Clean Skincare</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shrink-0" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>New Theme</span>
+            </header>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant mt-auto">
+              <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-md">$129</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 products</span>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm">
+            <button type="button" onclick="openPreviewModal(&#39;Lumina Skin&#39;, &#39;Clean Skincare&#39;, &#39;$129&#39;, &#39;../../images/theme_lumina.jpg&#39;, &#39;Minimalist beauty storefront featuring ingredient accordions, routine step cards, and before/after comparison sliders.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Live Demo</span>
+            </button>
+            <button type="button" onclick="openPreviewModal(&#39;Lumina Skin&#39;, &#39;Clean Skincare&#39;, &#39;$129&#39;, &#39;../../images/theme_lumina.jpg&#39;, &#39;Minimalist beauty storefront featuring ingredient accordions, routine step cards, and before/after comparison sliders.&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+              <span data-design-text-token="label-lg">View Details</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </button>
+          </footer>
+        </article>
+
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-state" hidden class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">storefront</span>
+        <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">No themes match that filter.</p>
+        <button type="button" onclick="resetFilters()" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-lg">Reset Filters</span>
+        </button>
+      </div>
+
+      <div class="flex justify-center pt-gutter-xs">
+        <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" onclick="resetFilters()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+          <span data-design-text-token="label-lg">View more</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="max-w-7xl mx-auto px-page-margin py-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">palette</span>
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Pick Your Niche Theme</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Every theme is built on Shopify OS 2.0 with clean sections, fast load times, and responsive mobile layouts.</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">bolt</span>
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">24-Hour Store Transfer</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Receive direct Shopify partner ownership transfer along with theme ZIP files and pre-configured collections.</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">rocket_launch</span>
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Customize &amp; Launch</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Swap in your brand logo, connect your payment gateway, and go live with 14 days of setup support.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Custom Build CTA -->
+    <section id="custom-build" class="max-w-7xl mx-auto px-page-margin pb-section pt-gutter-md">
+      <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+            Want a store built for your niche?
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-lg">
+            Custom Shopify builds from $219 · Delivered in 3–7 business days
+          </p>
+        </div>
+        <button type="button" onclick="openPreviewModal(&#39;Custom Store Build&#39;, &#39;Tailored Niche Setup&#39;, &#39;From $219&#39;, &#39;../../images/hero_showcase.jpg&#39;, &#39;We design and configure a dedicated Shopify OS 2.0 storefront for your exact product catalog, brand palette, and conversion goals within 3–7 business days.&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Request a Custom Store</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">ShopDeck · Shopify Themes &amp; Prebuilt Stores</span>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">OS 2.0 Compatible · 24h Partner Transfer</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Theme Detail / Live Demo Modal -->
+  <div id="preview-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-lowest/80">
+    <div class="w-full max-w-2xl rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div>
+          <h3 id="modal-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Theme Title</h3>
+          <p id="modal-niche" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Niche</p>
+        </div>
+        <button type="button" onclick="closePreviewModal()" aria-label="Close preview" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="aspect-video w-full rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+          <img id="modal-img" src alt="Theme storefront preview" class="w-full h-full object-cover">
+        </div>
+        <p id="modal-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
+        <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <span id="modal-price" class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-md">$89</span>
+          <button type="button" onclick="closePreviewModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg">Reserve Theme</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-chip');
+    const searchInput = document.getElementById('theme-search');
+    const themeCards = document.querySelectorAll('.theme-card');
+    const themeCount = document.getElementById('theme-count');
+    const emptyState = document.getElementById('empty-state');
+    let activeCategory = 'all';
+
+    function applyFilters() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      themeCards.forEach((card) => {
+        const category = card.getAttribute('data-category');
+        const name = card.getAttribute('data-name') || '';
+        const matchesCat = activeCategory === 'all' || category === activeCategory;
+        const matchesSearch = !query || name.includes(query);
+        const show = matchesCat && matchesSearch;
+        card.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      themeCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'theme' : 'themes'}`;
+      emptyState.hidden = visibleCount > 0;
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => {
+          const isSelected = b === btn;
+          b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            b.className = 'filter-chip inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change';
+          } else {
+            b.className = 'filter-chip inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface';
+          }
+        });
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    function resetFilters() {
+      searchInput.value = '';
+      filterButtons[0].click();
+    }
+
+    function openPreviewModal(title, niche, price, imgSrc, desc) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-niche').textContent = niche;
+      document.getElementById('modal-price').textContent = price;
+      document.getElementById('modal-img').src = imgSrc;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('preview-modal').hidden = false;
+    }
+
+    function closePreviewModal() {
+      document.getElementById('preview-modal').hidden = true;
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      const icon = document.getElementById('theme-toggle-icon');
+      if (icon) {
+        icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+    }
+
+    function setViewMode(mode) {
+      const grid = document.getElementById('theme-grid');
+      const gridBtn = document.getElementById('view-grid-btn');
+      const listBtn = document.getElementById('view-list-btn');
+      if (!grid || !gridBtn || !listBtn) return;
+
+      const isList = mode === 'list';
+      gridBtn.setAttribute('aria-pressed', isList ? 'false' : 'true');
+      listBtn.setAttribute('aria-pressed', isList ? 'true' : 'false');
+
+      const activeBtnClass = 'w-9 h-full inline-flex items-center justify-center rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change';
+      const inactiveBtnClass = 'w-9 h-full inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface';
+
+      gridBtn.className = isList ? inactiveBtnClass : activeBtnClass;
+      listBtn.className = isList ? activeBtnClass : inactiveBtnClass;
+
+      if (isList) {
+        grid.className = 'grid grid-cols-1 gap-gutter-md items-stretch';
+        themeCards.forEach((card) => {
+          card.classList.add('md:flex-row', 'md:items-center');
+          const imgWrap = card.children[0];
+          const footer = card.children[2];
+          if (imgWrap) {
+            imgWrap.className = 'p-gutter-md pb-0 md:pb-gutter-md md:pr-0 md:w-72 md:shrink-0';
+          }
+          if (footer) {
+            footer.className = 'px-gutter-lg pb-gutter-lg md:pt-gutter-lg md:w-64 md:shrink-0 flex items-center gap-gutter-sm';
+          }
+        });
+      } else {
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch';
+        themeCards.forEach((card) => {
+          card.classList.remove('md:flex-row', 'md:items-center');
+          const imgWrap = card.children[0];
+          const footer = card.children[2];
+          if (imgWrap) {
+            imgWrap.className = 'p-gutter-md pb-0';
+          }
+          if (footer) {
+            footer.className = 'px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm';
+          }
+        });
+      }
+    }
+  </script>
+
+
+</body></html>

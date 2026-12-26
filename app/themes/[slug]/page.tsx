@@ -1,0 +1,173 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { getRelatedThemes, getThemeBySlug, THEMES } from '@/lib/themes';
+import { getSiteUrl } from '@/lib/seo';
+import { ThemeDetailClient } from '@/components/ThemeDetailClient';
+import { ThemeImage } from '@/components/ThemeImage';
+
+export function generateStaticParams() {
+  return THEMES.map((theme) => ({ slug: theme.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const theme = getThemeBySlug(slug);
+  if (!theme) {
+    return { title: 'Theme Not Found' };
+  }
+  const siteUrl = getSiteUrl();
+  return {
+    title: `${theme.name} — ${theme.niche} Shopify Theme`,
+    description: theme.fullDescription,
+    alternates: {
+      canonical: `/themes/${theme.slug}`,
+    },
+    openGraph: {
+      type: 'website',
+      title: `${theme.name} — Theme Detail — ShopDeck`,
+      description: theme.fullDescription,
+      url: `${siteUrl}/themes/${theme.slug}`,
+      images: [
+        {
+          url: theme.imageUrl,
+          width: 1200,
+          height: 675,
+          alt: theme.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${theme.name} — ${theme.niche} Shopify Theme`,
+      description: theme.fullDescription,
+      images: [theme.imageUrl],
+    },
+  };
+}
+
+export default async function ThemeDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const theme = getThemeBySlug(slug);
+  if (!theme) {
+    notFound();
+  }
+
+  const related = getRelatedThemes(theme);
+  const siteUrl = getSiteUrl();
+
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: `${theme.name} — ${theme.niche} Shopify Theme`,
+    description: theme.fullDescription,
+    image: theme.imageUrl,
+    category: theme.niche,
+    sku: `SD-${theme.slug.toUpperCase()}`,
+    brand: { '@type': 'Brand', name: 'ShopDeck' },
+    offers: {
+      '@type': 'Offer',
+      price: theme.price,
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: `${siteUrl}/themes/${theme.slug}`,
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: theme.ratingValue,
+      reviewCount: theme.reviewCount,
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Browse Themes', item: `${siteUrl}/` },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: theme.name,
+        item: `${siteUrl}/themes/${theme.slug}`,
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([productJsonLd, breadcrumbJsonLd]),
+        }}
+      />
+
+      {/* Back Breadcrumb */}
+      <div className="max-w-7xl mx-auto px-page-margin pt-gutter-lg">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-150"
+        >
+          <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Back to Browse Themes</span>
+        </Link>
+      </div>
+
+      {/* Main Detail Split */}
+      <section className="max-w-7xl mx-auto px-page-margin py-gutter-lg">
+        <ThemeDetailClient theme={theme} />
+      </section>
+
+      {/* Related Themes */}
+      <section className="max-w-7xl mx-auto px-page-margin pb-section pt-gutter-lg flex flex-col gap-gutter-lg">
+        <div className="flex items-center justify-between gap-gutter-md">
+          <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+            Similar Niche Themes
+          </h2>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline whitespace-nowrap"
+          >
+            <span>View All</span>
+            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          {related.map((item) => (
+            <Link
+              key={item.slug}
+              href={`/themes/${item.slug}`}
+              className="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md transition-colors duration-150 hover:border-light-outline dark:hover:border-dark-outline"
+            >
+              <div className="w-24 h-16 rounded-sm overflow-hidden shrink-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                <ThemeImage
+                  src={item.imageUrl}
+                  alt={`${item.name} preview`}
+                  fallbackTitle={item.name}
+                />
+              </div>
+              <div className="flex flex-col gap-gutter-xs min-w-0">
+                <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate">
+                  {item.name}
+                </span>
+                <span className="font-body text-body-md text-light-primary dark:text-dark-primary tabular-nums truncate">
+                  {item.priceLabel} · {item.metricLabel}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
