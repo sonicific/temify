@@ -16,7 +16,7 @@ import { ScrollReveal } from '@/components/ScrollReveal';
 export const metadata: Metadata = {
   title: 'How It Works',
   description:
-    'Learn how ShopDeck delivers prebuilt Shopify OS 2.0 themes in 24 hours via official Shopify Partner transfer, plus custom niche store builds and FAQ.',
+    'Learn how Temify delivers prebuilt Shopify OS 2.0 themes in 24 hours via official Shopify Partner transfer, plus custom niche store builds and FAQ.',
   alternates: {
     canonical: '/how-it-works',
   },
@@ -28,9 +28,9 @@ export default function HowItWorksPage() {
   const howToJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'How to launch a ShopDeck prebuilt Shopify store in 24 hours',
+    name: 'How to launch a Temify prebuilt Shopify store in 24 hours',
     description:
-      'Every ShopDeck theme ships as a complete Shopify storefront transferred directly to your account.',
+      'Every Temify theme ships as a complete Shopify storefront transferred directly to your account.',
     totalTime: 'PT24H',
     step: [
       {
@@ -93,7 +93,7 @@ export default function HowItWorksPage() {
               From Theme Pick to Live Store in 24 Hours
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              Every ShopDeck theme ships as a complete, conversion-ready Shopify storefront—transferred directly to your Shopify account with zero coding required.
+              Every Temify theme ships as a complete, conversion-ready Shopify storefront—transferred directly to your Shopify account with zero coding required.
             </p>
           </div>
 

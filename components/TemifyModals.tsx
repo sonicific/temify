@@ -15,7 +15,7 @@ import {
   Minus,
 } from 'lucide-react';
 import type { ThemeItem } from '@/lib/themes';
-import { useShopDeck, type ReservationRecord } from './ShopDeckProvider';
+import { useTemify, type ReservationRecord } from './TemifyProvider';
 import { ThemeImage } from './ThemeImage';
 
 const BUILD_TIERS = [
@@ -642,7 +642,7 @@ function CustomBuildDialog({
   );
 }
 
-export function ShopDeckModals() {
+export function TemifyModals() {
   const {
     demoTheme,
     closeLiveDemoModal,
@@ -654,7 +654,7 @@ export function ShopDeckModals() {
     customBuildSessionId,
     closeCustomBuildModal,
     addReservation,
-  } = useShopDeck();
+  } = useTemify();
 
   useEffect(() => {
     const anyOpen = Boolean(demoTheme || reserveTheme || customBuildOpen);

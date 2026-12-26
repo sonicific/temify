@@ -10,7 +10,7 @@ import { FaqSection } from '@/components/FaqSection';
 import { ScrollReveal } from '@/components/ScrollReveal';
 
 export const metadata: Metadata = {
-  title: 'ShopDeck — Launch-Ready Shopify Themes & Prebuilt Stores',
+  title: 'Temify — Launch-Ready Shopify Themes & Prebuilt Stores',
   description: SITE_DESCRIPTION,
   alternates: {
     canonical: '/',
@@ -23,7 +23,7 @@ export default function HomePage() {
   const itemListJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'ShopDeck Prebuilt Shopify OS 2.0 Themes',
+    name: 'Temify Prebuilt Shopify OS 2.0 Themes',
     description: SITE_DESCRIPTION,
     numberOfItems: THEMES.length,
     itemListElement: THEMES.map((theme, idx) => ({
@@ -36,7 +36,7 @@ export default function HomePage() {
         description: theme.shortDescription,
         image: `${siteUrl}${theme.imageUrl}`,
         category: theme.niche,
-        brand: { '@type': 'Brand', name: 'ShopDeck' },
+        brand: { '@type': 'Brand', name: 'Temify' },
         offers: {
           '@type': 'Offer',
           price: theme.price,

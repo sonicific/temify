@@ -31,7 +31,7 @@ export async function generateMetadata({
     },
     openGraph: {
       type: 'website',
-      title: `${theme.name} — Theme Detail — ShopDeck`,
+      title: `${theme.name} — Theme Detail — Temify`,
       description: theme.fullDescription,
       url: `${siteUrl}/themes/${theme.slug}`,
       images: [
@@ -74,7 +74,7 @@ export default async function ThemeDetailPage({
     image: `${siteUrl}${theme.imageUrl}`,
     category: theme.niche,
     sku: `SD-${theme.slug.toUpperCase()}`,
-    brand: { '@type': 'Brand', name: 'ShopDeck' },
+    brand: { '@type': 'Brand', name: 'Temify' },
     offers: {
       '@type': 'Offer',
       price: theme.price,

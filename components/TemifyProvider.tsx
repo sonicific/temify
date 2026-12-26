@@ -15,7 +15,7 @@ export interface ReservationRecord {
   createdAt: string;
 }
 
-interface ShopDeckContextValue {
+interface TemifyContextValue {
   isDark: boolean;
   toggleTheme: () => void;
   openCustomBuildModal: (presetNiche?: string) => void;
@@ -33,10 +33,10 @@ interface ShopDeckContextValue {
   closeLiveDemoModal: () => void;
 }
 
-const ShopDeckContext = createContext<ShopDeckContextValue | null>(null);
+const TemifyContext = createContext<TemifyContextValue | null>(null);
 
-const STORAGE_THEME_KEY = 'shopdeck_color_theme';
-const STORAGE_ORDERS_KEY = 'shopdeck_reservations';
+const STORAGE_THEME_KEY = 'temify_color_theme';
+const STORAGE_ORDERS_KEY = 'temify_reservations';
 
 const themeListeners = new Set<() => void>();
 let cachedThemeSnapshot = true;
@@ -109,7 +109,7 @@ function notifyOrderListeners() {
   orderListeners.forEach((cb) => cb());
 }
 
-export function ShopDeckProvider({ children }: { children: React.ReactNode }) {
+export function TemifyProvider({ children }: { children: React.ReactNode }) {
   const isDark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
   const reservations = useSyncExternalStore(
     subscribeOrders,
@@ -193,7 +193,7 @@ export function ShopDeckProvider({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <ShopDeckContext.Provider
+    <TemifyContext.Provider
       value={{
         isDark,
         toggleTheme,
@@ -213,14 +213,14 @@ export function ShopDeckProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-    </ShopDeckContext.Provider>
+    </TemifyContext.Provider>
   );
 }
 
-export function useShopDeck() {
-  const ctx = useContext(ShopDeckContext);
+export function useTemify() {
+  const ctx = useContext(TemifyContext);
   if (!ctx) {
-    throw new Error('useShopDeck must be used inside ShopDeckProvider');
+    throw new Error('useTemify must be used inside TemifyProvider');
   }
   return ctx;
 }

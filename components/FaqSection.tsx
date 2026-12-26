@@ -5,7 +5,7 @@ import { ChevronDown, MessageCircleQuestion, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { FAQ_ITEMS } from '@/lib/themes';
 import { ScrollReveal } from './ScrollReveal';
-import { useShopDeck } from './ShopDeckProvider';
+import { useTemify } from './TemifyProvider';
 
 interface FaqSectionProps {
   compact?: boolean;
@@ -14,7 +14,7 @@ interface FaqSectionProps {
 export function FaqSection({ compact = false }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const prefersReducedMotion = useReducedMotion();
-  const { openCustomBuildModal } = useShopDeck();
+  const { openCustomBuildModal } = useTemify();
 
   const handleToggle = (idx: number) => {
     setOpenIndex((prev) => (prev === idx ? null : idx));

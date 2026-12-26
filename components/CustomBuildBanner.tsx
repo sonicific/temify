@@ -1,14 +1,14 @@
 'use client';
 
 import { Sparkles } from 'lucide-react';
-import { useShopDeck } from './ShopDeckProvider';
+import { useTemify } from './TemifyProvider';
 import { ScrollReveal } from './ScrollReveal';
 import { ThemeImage } from './ThemeImage';
 
 const BANNER_BG_IMAGE = '/images/custom_build_banner_bg_1798258826518.jpg';
 
 export function CustomBuildBanner() {
-  const { openCustomBuildModal } = useShopDeck();
+  const { openCustomBuildModal } = useTemify();
 
   return (
     <section

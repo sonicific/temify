@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { Red_Hat_Text, Instrument_Sans, Red_Hat_Mono } from 'next/font/google';
 import './globals.css';
-import { ShopDeckProvider } from '@/components/ShopDeckProvider';
+import { TemifyProvider } from '@/components/TemifyProvider';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
-import { ShopDeckModals } from '@/components/ShopDeckModals';
+import { TemifyModals } from '@/components/TemifyModals';
 import { HERO_SHOWCASE_IMAGE } from '@/lib/themes';
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from '@/lib/seo';
 
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
         url: HERO_SHOWCASE_IMAGE,
         width: 1200,
         height: 675,
-        alt: 'ShopDeck Shopify storefront displayed on desktop and mobile devices',
+        alt: 'Temify Shopify storefront displayed on desktop and mobile devices',
       },
     ],
   },
@@ -120,12 +120,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: JSON.stringify([organizationJsonLd, websiteJsonLd]),
           }}
         />
-        <ShopDeckProvider>
+        <TemifyProvider>
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
-          <ShopDeckModals />
-        </ShopDeckProvider>
+          <TemifyModals />
+        </TemifyProvider>
       </body>
     </html>
   );
