@@ -6,11 +6,11 @@ import {
   Zap,
   Rocket,
   CheckCircle2,
-  ChevronDown,
 } from 'lucide-react';
 import { FAQ_ITEMS } from '@/lib/themes';
 import { getSiteUrl } from '@/lib/seo';
 import { HowItWorksCustomCta } from '@/components/HowItWorksCta';
+import { FaqSection } from '@/components/FaqSection';
 import { ScrollReveal } from '@/components/ScrollReveal';
 
 export const metadata: Metadata = {
@@ -272,30 +272,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* FAQ */}
-      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 pb-8 sm:pb-section pt-2 sm:pt-4 flex flex-col gap-4 sm:gap-6">
-        <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
-          Frequently Asked Questions
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {FAQ_ITEMS.map((item, idx) => (
-            <ScrollReveal key={item.question} delay={idx * 0.05}>
-              <details className="group rounded-lg bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-5 sm:p-6">
-                <summary className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer flex items-center justify-between gap-gutter-md">
-                  <span>{item.question}</span>
-                  <ChevronDown
-                    className="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 transition-transform duration-150 group-open:rotate-180"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pt-gutter-sm text-pretty">
-                  {item.answer}
-                </p>
-              </details>
-            </ScrollReveal>
-          ))}
-        </div>
-      </section>
+      <FaqSection compact />
     </>
   );
 }

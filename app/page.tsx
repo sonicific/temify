@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { BadgeCheck, Zap, Star, Palette, Rocket } from 'lucide-react';
-import { THEMES } from '@/lib/themes';
+import { THEMES, FAQ_ITEMS } from '@/lib/themes';
 import { getSiteUrl, SITE_DESCRIPTION } from '@/lib/seo';
 import { HeroActions } from '@/components/HeroActions';
 import { HeroShowcase } from '@/components/HeroShowcase';
 import { MarketplaceCatalog } from '@/components/MarketplaceCatalog';
 import { CustomBuildBanner } from '@/components/CustomBuildBanner';
+import { FaqSection } from '@/components/FaqSection';
 import { ScrollReveal } from '@/components/ScrollReveal';
 
 export const metadata: Metadata = {
@@ -52,11 +53,26 @@ export default function HomePage() {
     })),
   };
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([itemListJsonLd, faqJsonLd]),
+        }}
       />
 
       {/* Hero Showcase */}
@@ -183,6 +199,9 @@ export default function HomePage() {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* Frequently Asked Questions */}
+      <FaqSection />
 
       {/* Custom Build CTA */}
       <CustomBuildBanner />

@@ -418,22 +418,32 @@ export const FAQ_ITEMS = [
   {
     question: 'Do I need an existing Shopify account?',
     answer:
-      "No. When we transfer the store to your email, Shopify guides you through creating your owner account and selecting a plan.",
+      'No. When we transfer the store to your email, Shopify guides you through creating your owner account and selecting a plan.',
   },
   {
     question: 'Can I edit colors, fonts, and products?',
     answer:
-      "Yes. Every section, color token, font, and product listing is 100% editable inside Shopify's native Theme Editor.",
+      "Yes. Every section, color token, font, and product listing is 100% editable inside Shopify's native Theme Editor—no coding required.",
   },
   {
     question: 'How fast is the store transfer?',
     answer:
-      'Prebuilt themes are transferred within 24 hours of purchase. Custom niche builds take 3–7 business days.',
+      'Prebuilt themes are transferred within 24 hours of purchase via official Shopify Partner handoff. Custom niche builds take 3–7 business days.',
+  },
+  {
+    question: 'Are there any recurring fees for the theme?',
+    answer:
+      'No. Every ShopDeck theme is a one-time purchase with full ownership of the store and theme ZIP backup. You only pay your standard Shopify plan directly to Shopify.',
+  },
+  {
+    question: 'What is included with every prebuilt theme?',
+    answer:
+      'Each storefront ships with curated starter products, variant swatches, configured collections, mobile slide-out cart styling, and ready-to-edit legal/policy pages.',
   },
   {
     question: 'What support is included after handoff?',
     answer:
-      'You receive 14 days of post-transfer setup support for domain connection, payment testing, and minor layout tweaks.',
+      'You receive 14 days of post-transfer setup support for domain connection, payment gateway testing, and minor layout tweaks.',
   },
 ];
 
