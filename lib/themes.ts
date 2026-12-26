@@ -43,8 +43,7 @@ export interface ThemeItem {
   reviewCount: number;
 }
 
-export const HERO_SHOWCASE_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrA2ruNGm5a5WFkg5Eqzy2cODJYA5K8MGKor5pYPtLGlzCRFz5ZbIs4Acx4eOv9jt3XYPF0c6Px__SCCjRKzvPiSY157lMyNT7j1tyQhpriTA_aUNu416WHyloZWKXX9Wz2bt7P-vVowqrAnFNwYmDMrrpx1TtgqJqdMK1sNISg7ImIkfoFQpv3RaCPh--V4Ua7C2UDLjGmg3Qg3MctzzFnHMjdDwCp9gEHI5AT6EhupL0WYbLw14wsH';
+export const HERO_SHOWCASE_IMAGE = '/images/theme_crochet_cover_1798256650421.jpg';
 
 export const CATEGORY_FILTERS: {
   id: ThemeCategory;
@@ -71,9 +70,8 @@ export const THEMES: ThemeItem[] = [
     priceLabel: '$89',
     metricLabel: '5 products',
     demoDomain: 'crochetaura.myshopify.com',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCvhC0r_Y9RftwYOUgAb1jRCQiqQetg6gbciXr3PoATjWcU_ehdbOSFT1INi_ndTzSyPN7fzezABB6iLDDPnr-zefCGg59U9m6SqxV5sZ8qzfEBybHrxuwGThG1j9wW0i29ibD2aQWHOkkWSP5WdeW-n3tfbH9exwJ5qMeayXOWteyg2Iy6kM81ETrEC9Gn1NqRef9_K2MXiRPJ2_MxchZAF7M0iVFO8w9rOZ127zesZaJzJ_iEVt79',
-    imageAlt: 'CrochetAura Shopify theme preview',
+    imageUrl: '/images/theme_crochet_cover_1798256650421.jpg',
+    imageAlt: 'CrochetAura Shopify theme preview featuring merino yarn, bamboo hooks, and hand-knitted cardigan',
     shortDescription:
       'Warm editorial storefront tailored for handmade yarn, knitwear, and craft kits. Includes 5 pre-loaded product pages, lookbook grid, and mobile-first cart drawer.',
     fullDescription:
@@ -127,9 +125,8 @@ export const THEMES: ThemeItem[] = [
     priceLabel: '$89',
     metricLabel: '5 products',
     demoDomain: 'mobivista.myshopify.com',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCzxzGi8aT3l2YzirJW8mdJFB4QNsHtmXDn3exfz6SHtIivWDxiCJtrPlJEsHA357NazFgUPIehXHdIizC3JYk1gCxs6ZpwkJrXxQO336j-yPwKWXZwJ45xGl_PGGrWpQaA1zZ71lHy-ZztIDucIu72L8VylI7YLqDx3kajZ7RA7HQVv7OGOu24YaOKoYS4g9JMmMVCscdn4IpMExw27CAyWIKkVpe5fTR8Fx65Xq2bp09bbe0',
-    imageAlt: 'Mobi Vista Shopify theme preview',
+    imageUrl: '/images/theme_mobi_cover_1798256647998.jpg',
+    imageAlt: 'Mobi Vista Shopify theme preview featuring MagSafe phone case, 3-in-1 wireless stand, and USB-C cable',
     shortDescription:
       'High-contrast tech storefront designed for MagSafe chargers, cases, and cables. Features spec comparison blocks, upsell bundles, and fast checkout.',
     fullDescription:
@@ -183,9 +180,8 @@ export const THEMES: ThemeItem[] = [
     priceLabel: '$149',
     metricLabel: '2 orders',
     demoDomain: 'heartbloom.myshopify.com',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBpMCT2EFB6TE-0reaI1C4PgZnAzPSGsGV0_9oQiJxEKAluSAX-CL3RjDBiW1lm-13dfUQpdATJE8rL8_QKFofdyKzgPoZF8fVgNdlPT-lWXEtiUYXn0Fv83wnCD-KaBH5Bw9cXAGDg6njh7EXDQjaFk_MBp8uSajY1TXyHns--5ID6odKeG4sc0EbU3DcrzanuAINwC9ZZ7pYEkZvHNHtR4mjB8BfnT9x4klT6mg-Ltkg5ps1t',
-    imageAlt: 'Heart Bloom Shopify theme preview',
+    imageUrl: '/images/theme_heart_cover_1798256655175.jpg',
+    imageAlt: 'Heart Bloom Shopify theme preview featuring preserved blush rose dome, ceramic candle, and keepsake box',
     shortDescription:
       'Boutique gifting storefront with gift-note personalization, curated bundle builder, and verified initial order history ready for scale.',
     fullDescription:
@@ -239,9 +235,8 @@ export const THEMES: ThemeItem[] = [
     priceLabel: 'From $189',
     metricLabel: '5 orders',
     demoDomain: 'picklegrip.myshopify.com',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAlbWCObnydpF62gGQ8LpAaOd53e1HLm0rbYyT5zJkF6nn_wZNeBHfrscswWQ2hz3osKP6EWBxe6jXTapZ9YUvXKkqWJSmj3hD4tG_361H8zVCN1Kxn43aUMv7QBJXpKlUH_GtBAOZn7M7fHxUblvWPuV1OYb6qGq42lrhq2jumHUxwl0F2RiFwkeO2h20Y1z6fS04fsayVFFRRSGEdq8ixVGgaDVp5ucHDZMwZlXmDvoYXh-cOqA',
-    imageAlt: 'Pickle Grip Shopify theme preview',
+    imageUrl: '/images/theme_pickle_cover_1798256658161.jpg',
+    imageAlt: 'Pickle Grip Shopify theme preview featuring carbon-fiber pickleball paddle, court balls, and athletic bag',
     shortDescription:
       'Athletic equipment theme built for paddles, court bags, and apparel. Includes variant grip-size selectors and early traction analytics.',
     fullDescription:
@@ -295,9 +290,8 @@ export const THEMES: ThemeItem[] = [
     priceLabel: '$119',
     metricLabel: '8 products',
     demoDomain: 'velocebrew.myshopify.com',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCnezb5ImfZ5wKOexJTeJby_zh0SJ7J1n9k7EKzlb82TACAQYAVP9dcC0ZkzatQ4uZV76BFZiASosfBj-v8DSBf_IYIryJr3dv2F8Srf6QEwvdrH-RBaqopwOvOF6g-P9ml4VTDhuuW6oGuKXEutp-mA7UCL9J_I7tHZPww9Q0sHzRGisORhuBaPcJs9ykaGC8kZjAZ6cSNnhIUhvdTA1cxDuUA0c4WxOXss_XDU7RwPgBia_Otng',
-    imageAlt: 'Veloce Brew Shopify theme preview',
+    imageUrl: '/images/theme_veloce_cover_1798256651321.jpg',
+    imageAlt: 'Veloce Brew Shopify theme preview featuring pour-over coffee kettle, dripper, and roasted beans',
     shortDescription:
       'Subscription-ready roastery theme with grind-size selectors, tasting-note badges, and recurring delivery widgets.',
     fullDescription:
@@ -351,9 +345,8 @@ export const THEMES: ThemeItem[] = [
     priceLabel: '$129',
     metricLabel: '6 products',
     demoDomain: 'luminaskin.myshopify.com',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCSr_Vtr09UX4K8gv-uIto-LDjscgfru0msT23DjEKY5Q_RWhvMqAP4QZ7gQpiZRsWoyKh3B8NHjMgJPhVka0c48ZRR6GLBRuI2m4qZMGcfbqmty1cso6pgCMGrDxyEIAHUPGrmYfDV498Zl-YGPMDmGdvVjFxu6iishde0UN3u62ARSzk7UuSRegy4ULC1UinCc63T5jnCyCMWvO7Sjt5TP3JT3x1PI306pLVGE9mi5D91glzlDw',
-    imageAlt: 'Lumina Skin Shopify theme preview',
+    imageUrl: '/images/theme_lumina_cover_1798256658088.jpg',
+    imageAlt: 'Lumina Skin Shopify theme preview featuring frosted glass serum bottles and ceramic moisturizer jar',
     shortDescription:
       'Minimalist beauty storefront featuring ingredient accordions, routine step cards, and before/after comparison sliders.',
     fullDescription:

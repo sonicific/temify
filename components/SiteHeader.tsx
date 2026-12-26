@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Layers, Sparkles, Sun, Moon } from 'lucide-react';
@@ -8,23 +9,39 @@ import { useShopDeck } from './ShopDeckProvider';
 export function SiteHeader() {
   const pathname = usePathname();
   const { isDark, toggleTheme, openCustomBuildModal } = useShopDeck();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const isBrowseActive = pathname === '/' || pathname.startsWith('/themes/');
   const isHowActive = pathname === '/how-it-works';
 
   return (
-    <header className="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
-      <div className="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+    <header
+      className={`sticky top-0 z-30 transition-all duration-200 border-b ${
+        isScrolled
+          ? 'bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-slate-200/80 dark:border-dark-outline-variant/80 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:shadow-none'
+          : 'bg-light-surface dark:bg-dark-surface border-transparent shadow-none'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 sm:gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm whitespace-nowrap shrink-0"
         >
           <Layers
-            className="w-7 h-7 text-light-primary-container dark:text-dark-primary-container shrink-0"
+            className="w-5 h-5 sm:w-7 sm:h-7 text-light-primary-container dark:text-dark-primary-container shrink-0"
             strokeWidth={2.2}
             aria-hidden="true"
           />
-          <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+          <span className="font-headline text-[17px] sm:text-title-lg text-light-on-surface dark:text-dark-on-surface">
             ShopDeck
           </span>
         </Link>
@@ -52,14 +69,14 @@ export function SiteHeader() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-gutter-sm shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => openCustomBuildModal()}
-            className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-[0_1px_2px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80 dark:ring-0 dark:border dark:border-dark-outline-variant font-label text-xs sm:text-label-lg whitespace-nowrap shrink-0 transition-all duration-150 hover:bg-slate-50 dark:hover:bg-dark-surface-container-highest dark:hover:border-dark-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary cursor-pointer"
           >
             <Sparkles
-              className="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0"
+              className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-light-primary dark:text-dark-primary shrink-0"
               aria-hidden="true"
             />
             <span>Request Build</span>
@@ -70,12 +87,12 @@ export function SiteHeader() {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shrink-0 transition-colors duration-150 hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary cursor-pointer"
+            className="inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-[0_1px_2px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80 dark:ring-0 dark:border dark:border-dark-outline-variant shrink-0 transition-all duration-150 hover:bg-slate-50 dark:hover:bg-dark-surface-container-highest dark:hover:border-dark-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary cursor-pointer"
           >
             {isDark ? (
-              <Sun className="w-4 h-4 text-dark-primary" aria-hidden="true" />
+              <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-dark-primary" aria-hidden="true" />
             ) : (
-              <Moon className="w-4 h-4 text-light-primary" aria-hidden="true" />
+              <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-light-primary" aria-hidden="true" />
             )}
           </button>
         </div>

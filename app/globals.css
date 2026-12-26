@@ -3,52 +3,52 @@
 
 @theme {
   /* Semantic Colors */
-  --color-success: #34D399;
+  --color-success: #10B981;
   --color-on-success: #022C22;
   --color-success-container: #064E3B;
   --color-on-success-container: #A7F3D0;
 
-  /* Light Palette */
-  --color-light-primary: #9D4300;
+  /* Light Palette — Clean, modern porcelain & cool slate with refined orange accent */
+  --color-light-primary: #EA580C;
   --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #F97316;
-  --color-light-on-primary-container: #582200;
-  --color-light-secondary: #8F4D27;
+  --color-light-primary-container: #EA580C;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #64748B;
   --color-light-on-secondary: #FFFFFF;
-  --color-light-secondary-container: #FDA77A;
-  --color-light-on-secondary-container: #773A16;
-  --color-light-tertiary: #006398;
+  --color-light-secondary-container: #F1F5F9;
+  --color-light-on-secondary-container: #334155;
+  --color-light-tertiary: #0284C7;
   --color-light-on-tertiary: #FFFFFF;
-  --color-light-tertiary-container: #00A2F4;
-  --color-light-on-tertiary-container: #003554;
-  --color-light-error: #BA1A1A;
+  --color-light-tertiary-container: #E0F2FE;
+  --color-light-on-tertiary-container: #0369A1;
+  --color-light-error: #DC2626;
   --color-light-on-error: #FFFFFF;
-  --color-light-error-container: #FFDAD6;
-  --color-light-on-error-container: #93000A;
-  --color-light-background: #FAF8FF;
-  --color-light-on-background: #131B2E;
-  --color-light-surface: #FAF8FF;
-  --color-light-surface-dim: #D2D9F4;
-  --color-light-surface-bright: #FAF8FF;
+  --color-light-error-container: #FEE2E2;
+  --color-light-on-error-container: #991B1B;
+  --color-light-background: #F8FAFC;
+  --color-light-on-background: #0F172A;
+  --color-light-surface: #F8FAFC;
+  --color-light-surface-dim: #F1F5F9;
+  --color-light-surface-bright: #FFFFFF;
   --color-light-surface-container-lowest: #FFFFFF;
-  --color-light-surface-container-low: #F2F3FF;
-  --color-light-surface-container: #EAEDFF;
-  --color-light-surface-container-high: #E2E7FF;
-  --color-light-surface-container-highest: #DAE2FD;
-  --color-light-on-surface: #131B2E;
-  --color-light-surface-variant: #FDDCCC;
-  --color-light-on-surface-variant: #584237;
-  --color-light-outline: #8C7164;
-  --color-light-outline-variant: #E0C0B1;
-  --color-light-inverse-surface: #283044;
-  --color-light-inverse-on-surface: #EEF0FF;
-  --color-light-inverse-primary: #FFB690;
+  --color-light-surface-container-low: #FFFFFF;
+  --color-light-surface-container: #FFFFFF;
+  --color-light-surface-container-high: #F1F5F9;
+  --color-light-surface-container-highest: #E2E8F0;
+  --color-light-on-surface: #0F172A;
+  --color-light-surface-variant: #F1F5F9;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #CBD5E1;
+  --color-light-outline-variant: #E2E8F0;
+  --color-light-inverse-surface: #0F172A;
+  --color-light-inverse-on-surface: #F8FAFC;
+  --color-light-inverse-primary: #FB923C;
 
-  /* Dark Palette */
+  /* Dark Palette — Deep midnight navy with restrained, subtle hover outlines */
   --color-dark-primary: #FFB690;
   --color-dark-on-primary: #552100;
   --color-dark-primary-container: #F97316;
-  --color-dark-on-primary-container: #582200;
+  --color-dark-on-primary-container: #1C0A00;
   --color-dark-secondary: #FFB690;
   --color-dark-on-secondary: #552100;
   --color-dark-secondary-container: #743814;
@@ -62,23 +62,23 @@
   --color-dark-error-container: #93000A;
   --color-dark-on-error-container: #FFDAD6;
   --color-dark-background: #0B1326;
-  --color-dark-on-background: #DAE2FD;
+  --color-dark-on-background: #E2E8F0;
   --color-dark-surface: #0B1326;
   --color-dark-surface-dim: #0B1326;
-  --color-dark-surface-bright: #31394D;
-  --color-dark-surface-container-lowest: #060E20;
-  --color-dark-surface-container-low: #131B2E;
-  --color-dark-surface-container: #171F33;
-  --color-dark-surface-container-high: #222A3D;
-  --color-dark-surface-container-highest: #2D3449;
-  --color-dark-on-surface: #DAE2FD;
-  --color-dark-surface-variant: #584237;
-  --color-dark-on-surface-variant: #C7D0EA;
-  --color-dark-outline: #8990A8;
-  --color-dark-outline-variant: #2D3449;
-  --color-dark-inverse-surface: #DAE2FD;
-  --color-dark-inverse-on-surface: #283044;
-  --color-dark-inverse-primary: #9D4300;
+  --color-dark-surface-bright: #263149;
+  --color-dark-surface-container-lowest: #070E1F;
+  --color-dark-surface-container-low: #121B2F;
+  --color-dark-surface-container: #162036;
+  --color-dark-surface-container-high: #1E2942;
+  --color-dark-surface-container-highest: #273350;
+  --color-dark-on-surface: #E6ECFA;
+  --color-dark-surface-variant: #253048;
+  --color-dark-on-surface-variant: #9BA8C7;
+  --color-dark-outline: #364564;
+  --color-dark-outline-variant: #1F2B44;
+  --color-dark-inverse-surface: #E2E8F0;
+  --color-dark-inverse-on-surface: #1E293B;
+  --color-dark-inverse-primary: #EA580C;
 
   /* Typography */
   --font-display: var(--font-red-hat-text), "Red Hat Text", sans-serif;
@@ -164,6 +164,11 @@
   --text-mono-sm--letter-spacing: 0;
   --text-mono-sm--font-weight: 500;
 
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 18px 34px -10px rgba(15, 23, 42, 0.11);
+  --shadow-panel: 0 1px 3px rgba(15, 23, 42, 0.04), 0 12px 32px -8px rgba(15, 23, 42, 0.06);
+
   /* Transition tokens */
   --duration-state-change: 150ms;
   --duration-surface-enter: 250ms;
@@ -172,12 +177,20 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.32) transparent;
+  }
+
+  html.dark {
+    scrollbar-color: rgba(148, 163, 184, 0.26) transparent;
   }
 
   body {
     font-family: var(--font-body);
     background-color: var(--color-light-surface);
     color: var(--color-light-on-surface);
+    overflow-x: clip;
   }
 
   .dark body {
@@ -186,9 +199,80 @@
   }
 
   ::selection {
-    background-color: rgba(249, 115, 22, 0.25);
+    background-color: rgba(234, 88, 12, 0.2);
     color: inherit;
   }
+
+  /* Refined modern thin scrollbars across page & panels */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.3) transparent;
+  }
+
+  .dark * {
+    scrollbar-color: rgba(148, 163, 184, 0.24) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 116, 139, 0.28);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    transition: background-color 150ms ease;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(71, 85, 105, 0.48);
+  }
+
+  .dark *::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.22);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .dark *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(148, 163, 184, 0.42);
+  }
+}
+
+/* Inset floating scrollbar styling specifically for modal inner containers */
+.modal-scroll {
+  scrollbar-gutter: stable;
+}
+
+.modal-scroll::-webkit-scrollbar {
+  width: 12px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 8px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  background-clip: padding-box;
 }
 
 /* Accessible focus and reduced-motion discipline */

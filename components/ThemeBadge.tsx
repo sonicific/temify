@@ -1,10 +1,22 @@
 import type { ThemeBadgeVariant } from '@/lib/themes';
 
-const DOT_COLORS: Record<ThemeBadgeVariant, string> = {
-  new: 'bg-success',
-  'first-sales': 'bg-light-tertiary dark:bg-dark-tertiary',
-  'early-sales': 'bg-light-primary dark:bg-dark-primary',
-  'best-seller': 'bg-light-primary-container dark:bg-dark-primary-container',
+const BADGE_STYLES: Record<ThemeBadgeVariant, { pill: string; dot: string }> = {
+  new: {
+    pill: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/15 dark:bg-emerald-500/12 dark:text-emerald-300 dark:ring-emerald-400/20',
+    dot: 'bg-emerald-500 dark:bg-emerald-400',
+  },
+  'first-sales': {
+    pill: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-600/15 dark:bg-sky-500/12 dark:text-sky-300 dark:ring-sky-400/20',
+    dot: 'bg-sky-500 dark:bg-sky-400',
+  },
+  'early-sales': {
+    pill: 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/15 dark:bg-amber-500/12 dark:text-amber-300 dark:ring-amber-400/20',
+    dot: 'bg-amber-500 dark:bg-amber-400',
+  },
+  'best-seller': {
+    pill: 'bg-orange-50 text-orange-700 ring-1 ring-inset ring-orange-600/15 dark:bg-orange-500/12 dark:text-orange-300 dark:ring-orange-400/20',
+    dot: 'bg-orange-500 dark:bg-orange-400',
+  },
 };
 
 export function ThemeBadge({
@@ -14,9 +26,12 @@ export function ThemeBadge({
   label: string;
   variant: ThemeBadgeVariant;
 }) {
+  const styles = BADGE_STYLES[variant];
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shrink-0 whitespace-nowrap">
-      <span className={`w-1.5 h-1.5 rounded-full ${DOT_COLORS[variant]}`} aria-hidden="true" />
+    <span
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label text-label-sm shrink-0 whitespace-nowrap ${styles.pill}`}
+    >
+      <span className={`w-1.5 h-1.5 rounded-full ${styles.dot}`} aria-hidden="true" />
       <span>{label}</span>
     </span>
   );

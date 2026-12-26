@@ -85,8 +85,8 @@ export default function HowItWorksPage() {
       />
 
       {/* Page Intro */}
-      <section className="max-w-7xl mx-auto px-page-margin pt-section pb-gutter-xl">
-        <div className="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-8 lg:pt-section pb-6 sm:pb-8">
+        <div className="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-panel)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8">
           <div className="flex flex-col gap-gutter-md max-w-2xl">
             <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
               From Theme Pick to Live Store in 24 Hours
@@ -99,7 +99,7 @@ export default function HowItWorksPage() {
           <div className="flex flex-wrap items-center gap-gutter-md shrink-0">
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg whitespace-nowrap transition-opacity duration-150 hover:opacity-90"
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shadow-[0_6px_18px_-4px_rgba(234,88,12,0.4)] dark:shadow-none font-label text-label-lg whitespace-nowrap transition-opacity duration-150 hover:opacity-90"
             >
               <span>Browse Themes</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -109,7 +109,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* 3-Step Transfer Process */}
-      <section className="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 flex flex-col gap-4 sm:gap-6">
         <div className="flex flex-col gap-gutter-xs">
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
             Three Simple Steps
@@ -120,9 +120,9 @@ export default function HowItWorksPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
+              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-orange-50 dark:bg-dark-surface-container-high dark:border dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
                 <Palette className="w-5 h-5" aria-hidden="true" />
               </span>
               <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
@@ -137,9 +137,9 @@ export default function HowItWorksPage() {
             </p>
           </article>
 
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
+              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-orange-50 dark:bg-dark-surface-container-high dark:border dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
                 <Zap className="w-5 h-5" aria-hidden="true" />
               </span>
               <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
@@ -154,9 +154,9 @@ export default function HowItWorksPage() {
             </p>
           </article>
 
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
+              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-orange-50 dark:bg-dark-surface-container-high dark:border dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
                 <Rocket className="w-5 h-5" aria-hidden="true" />
               </span>
               <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
@@ -174,7 +174,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Prebuilt vs Custom Comparison */}
-      <section className="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 flex flex-col gap-4 sm:gap-6">
         <div className="flex flex-col gap-gutter-xs">
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
             Choose Your Launch Path
@@ -185,7 +185,7 @@ export default function HowItWorksPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
-          <article className="h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <article className="h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
             <div className="flex flex-col gap-gutter-md">
               <div className="flex items-center justify-between gap-gutter-md">
                 <h3 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
@@ -198,31 +198,31 @@ export default function HowItWorksPage() {
               <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
                 Ideal for founders who want to launch fast with a proven niche layout and curated starter products.
               </p>
-              <ul className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <ul className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-slate-100 dark:border-dark-outline-variant/80">
                 <li className="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
-                  <CheckCircle2 className="w-4 h-4 text-success shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0" aria-hidden="true" />
                   <span>24-hour Shopify Partner ownership transfer</span>
                 </li>
                 <li className="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
-                  <CheckCircle2 className="w-4 h-4 text-success shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0" aria-hidden="true" />
                   <span>4–8 pre-configured product listings &amp; collections</span>
                 </li>
                 <li className="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
-                  <CheckCircle2 className="w-4 h-4 text-success shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0" aria-hidden="true" />
                   <span>Mobile-optimized cart drawer &amp; checkout styling</span>
                 </li>
               </ul>
             </div>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg whitespace-nowrap transition-colors duration-150 hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest"
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface dark:border dark:border-dark-outline-variant font-label text-label-lg whitespace-nowrap transition-colors duration-150 hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest dark:hover:border-dark-outline"
             >
               <span>Explore Prebuilt Themes</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </Link>
           </article>
 
-          <article className="h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <article className="h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
             <div className="flex flex-col gap-gutter-md">
               <div className="flex items-center justify-between gap-gutter-md">
                 <h3 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
@@ -235,7 +235,7 @@ export default function HowItWorksPage() {
               <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
                 Built from scratch around your brand identity, product catalog, and specific merchandising goals in 3–7 business days.
               </p>
-              <ul className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <ul className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-slate-100 dark:border-dark-outline-variant/80">
                 <li className="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
                   <CheckCircle2
                     className="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0"
@@ -265,7 +265,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* FAQ */}
-      <section className="max-w-7xl mx-auto px-page-margin pb-section pt-gutter-md flex flex-col gap-gutter-lg">
+      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 pb-8 sm:pb-section pt-2 sm:pt-4 flex flex-col gap-4 sm:gap-6">
         <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
           Frequently Asked Questions
         </h2>
@@ -274,7 +274,7 @@ export default function HowItWorksPage() {
           {FAQ_ITEMS.map((item) => (
             <details
               key={item.question}
-              className="group rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg"
+              className="group rounded-lg bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-lg"
             >
               <summary className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer flex items-center justify-between gap-gutter-md">
                 <span>{item.question}</span>

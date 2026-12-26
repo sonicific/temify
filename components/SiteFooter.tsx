@@ -2,8 +2,8 @@ import Link from 'next/link';
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-      <div className="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+    <footer className="border-t border-slate-200/70 dark:border-dark-outline-variant bg-white dark:bg-dark-surface-container-lowest">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-gutter-md">
           <span className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
             ShopDeck · Shopify Themes &amp; Prebuilt Stores

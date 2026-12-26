@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { BadgeCheck, Zap, Star, Palette, Rocket } from 'lucide-react';
-import { HERO_SHOWCASE_IMAGE, THEMES } from '@/lib/themes';
+import { THEMES } from '@/lib/themes';
 import { getSiteUrl, SITE_DESCRIPTION } from '@/lib/seo';
-import { ThemeImage } from '@/components/ThemeImage';
 import { HeroActions } from '@/components/HeroActions';
+import { HeroShowcase } from '@/components/HeroShowcase';
 import { MarketplaceCatalog } from '@/components/MarketplaceCatalog';
 import { CustomBuildBanner } from '@/components/CustomBuildBanner';
 
@@ -32,7 +32,7 @@ export default function HomePage() {
         '@type': 'Product',
         name: `${theme.name} — Shopify OS 2.0 Theme`,
         description: theme.shortDescription,
-        image: theme.imageUrl,
+        image: `${siteUrl}${theme.imageUrl}`,
         category: theme.niche,
         brand: { '@type': 'Brand', name: 'ShopDeck' },
         offers: {
@@ -59,22 +59,22 @@ export default function HomePage() {
       />
 
       {/* Hero Showcase */}
-      <section className="max-w-7xl mx-auto px-page-margin pt-section pb-gutter-xl">
-        <div className="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
-              <div className="flex flex-col gap-gutter-md">
+      <section className="max-w-7xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-8 lg:pt-section pb-6 sm:pb-8">
+        <div className="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-panel)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-4 sm:p-6 lg:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
+            <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
+              <div className="flex flex-col gap-3 sm:gap-4">
                 <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
                   Shopify Themes &amp; Stores for Sale
                 </h1>
-                <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+                <p className="font-body text-body-md sm:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
                   Browse prebuilt Shopify OS 2.0 storefronts by niche—complete with curated products, mobile checkout styling, and 24-hour transfer—or request a custom build.
                 </p>
               </div>
 
               <HeroActions />
 
-              <div className="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-3.5 sm:pt-4 border-t border-slate-100 dark:border-dark-outline-variant/80">
                 <div className="flex flex-col gap-gutter-xs">
                   <div className="flex items-center gap-gutter-xs">
                     <BadgeCheck
@@ -121,13 +121,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="aspect-video w-full rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-                <ThemeImage
-                  src={HERO_SHOWCASE_IMAGE}
-                  alt="ShopDeck Shopify storefront displayed on desktop and mobile devices"
-                  fallbackTitle="ShopDeck Showcase"
-                />
-              </div>
+              <HeroShowcase />
             </div>
           </div>
         </div>
@@ -139,15 +133,15 @@ export default function HomePage() {
       {/* How It Works */}
       <section
         id="how-it-works"
-        className="max-w-7xl mx-auto px-page-margin py-gutter-xl scroll-mt-20"
+        className="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 scroll-mt-20"
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-4 sm:p-6 flex flex-col gap-2">
             <Palette
-              className="w-6 h-6 text-light-primary dark:text-dark-primary"
+              className="w-5 h-5 sm:w-6 sm:h-6 text-light-primary dark:text-dark-primary"
               aria-hidden="true"
             />
-            <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+            <h3 className="font-headline text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface">
               Pick Your Niche Theme
             </h3>
             <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
@@ -155,12 +149,12 @@ export default function HomePage() {
             </p>
           </article>
 
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-4 sm:p-6 flex flex-col gap-2">
             <Zap
-              className="w-6 h-6 text-light-primary dark:text-dark-primary"
+              className="w-5 h-5 sm:w-6 sm:h-6 text-light-primary dark:text-dark-primary"
               aria-hidden="true"
             />
-            <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+            <h3 className="font-headline text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface">
               24-Hour Store Transfer
             </h3>
             <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
@@ -168,12 +162,12 @@ export default function HomePage() {
             </p>
           </article>
 
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-4 sm:p-6 flex flex-col gap-2">
             <Rocket
-              className="w-6 h-6 text-light-primary dark:text-dark-primary"
+              className="w-5 h-5 sm:w-6 sm:h-6 text-light-primary dark:text-dark-primary"
               aria-hidden="true"
             />
-            <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+            <h3 className="font-headline text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface">
               Customize &amp; Launch
             </h3>
             <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">

@@ -65,7 +65,7 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
   return (
     <section
       id="themes"
-      className="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-20"
+      className="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 flex flex-col gap-4 sm:gap-6 scroll-mt-20"
     >
       {/* Header + Search + View Toggle */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
@@ -99,14 +99,14 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search niche or theme..."
               aria-label="Search themes by niche or name"
-              className="w-full h-11 pl-10 pr-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-dark-primary focus:border-dark-primary"
+              className="w-full h-11 pl-10 pr-4 rounded-full bg-white dark:bg-dark-surface-container shadow-[0_1px_2px_rgba(15,23,42,0.05)] ring-1 ring-slate-200/80 dark:ring-0 dark:border dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary/60 dark:focus:ring-dark-primary/70 dark:focus:border-dark-outline"
             />
           </div>
 
           <div
             role="group"
             aria-label="View mode"
-            className="h-11 inline-flex items-center p-1 gap-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0 self-start sm:self-auto"
+            className="h-11 inline-flex items-center p-1 gap-0.5 rounded-full bg-white dark:bg-dark-surface-container shadow-[0_1px_2px_rgba(15,23,42,0.05)] ring-1 ring-slate-200/80 dark:ring-0 dark:border dark:border-dark-outline-variant shrink-0 self-start sm:self-auto"
           >
             <button
               id="view-grid-btn"
@@ -117,7 +117,7 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
               aria-pressed={viewMode === 'grid'}
               className={`w-9 h-full inline-flex items-center justify-center rounded-full transition-colors duration-150 cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface'
+                  ? 'bg-slate-100 dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface'
                   : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
               }`}
             >
@@ -132,7 +132,7 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
               aria-pressed={viewMode === 'list'}
               className={`w-9 h-full inline-flex items-center justify-center rounded-full transition-colors duration-150 cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface'
+                  ? 'bg-slate-100 dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface'
                   : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
               }`}
             >
@@ -143,7 +143,7 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
       </div>
 
       {/* Category Filter Buttons */}
-      <div className="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter themes by category">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="Filter themes by category">
         {CATEGORY_FILTERS.map((cat) => {
           const Icon = FILTER_ICONS[cat.icon];
           const isSelected = activeCategory === cat.id;
@@ -153,13 +153,13 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
               type="button"
               onClick={() => setActiveCategory(cat.id)}
               aria-pressed={isSelected}
-              className={`inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full font-label text-xs sm:text-label-lg whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer ${
                 isSelected
-                  ? 'bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container'
-                  : 'bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                  ? 'bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shadow-[0_4px_12px_-2px_rgba(234,88,12,0.35)] dark:shadow-none'
+                  : 'bg-white dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/75 dark:ring-0 dark:border dark:border-dark-outline-variant hover:bg-slate-50 dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface dark:hover:border-dark-outline'
               }`}
             >
-              <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
               <span>{cat.label}</span>
             </button>
           );
@@ -172,18 +172,18 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
           id="theme-grid"
           className={
             viewMode === 'list'
-              ? 'grid grid-cols-1 gap-gutter-md items-stretch'
-              : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch'
+              ? 'grid grid-cols-1 gap-3.5 sm:gap-4 items-stretch'
+              : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch'
           }
         >
           {filteredThemes.map((theme) => (
             <motion.article
               layout
               key={theme.slug}
-              initial={{ opacity: 0.92, y: 6 }}
+              initial={{ opacity: 0.94, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className={`h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-150 hover:border-light-outline dark:hover:border-dark-outline ${
+              className={`h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant dark:hover:border-dark-outline overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 ${
                 viewMode === 'list' ? 'md:flex-row md:items-center' : ''
               }`}
             >
@@ -191,30 +191,30 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
                 href={`/themes/${theme.slug}`}
                 className={
                   viewMode === 'list'
-                    ? 'block p-gutter-md pb-0 md:pb-gutter-md md:pr-0 md:w-72 md:shrink-0 group'
-                    : 'block p-gutter-md pb-0 group'
+                    ? 'block p-3 sm:p-4 pb-0 md:pb-4 md:pr-0 md:w-72 md:shrink-0 group'
+                    : 'block p-3 sm:p-4 pb-0 group'
                 }
               >
-                <div className="aspect-video w-full rounded-md overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                <div className="aspect-video w-full rounded-md overflow-hidden bg-slate-100 dark:bg-dark-surface-container-lowest">
                   <ThemeImage
                     src={theme.imageUrl}
                     alt={theme.imageAlt}
                     fallbackTitle={theme.name}
-                    className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
               </Link>
 
-              <div className="p-gutter-lg flex flex-col gap-gutter-md flex-1 min-w-0">
-                <div className="flex items-start justify-between gap-gutter-sm">
+              <div className="p-4 sm:p-6 flex flex-col gap-3 sm:gap-4 flex-1 min-w-0">
+                <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <Link
                       href={`/themes/${theme.slug}`}
-                      className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors block truncate"
+                      className="font-headline text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors block truncate"
                     >
                       {theme.name}
                     </Link>
-                    <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+                    <p className="font-body text-xs sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
                       {theme.niche}
                     </p>
                   </div>
@@ -227,8 +227,8 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
                   </p>
                 )}
 
-                <div className="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant mt-auto">
-                  <span className="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">
+                <div className="flex items-center justify-between pt-2 sm:pt-2.5 border-t border-slate-100 dark:border-dark-outline-variant/80 mt-auto">
+                  <span className="font-headline text-title-lg sm:text-headline-md text-light-primary dark:text-dark-primary tabular-nums">
                     {theme.priceLabel}
                   </span>
                   <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
@@ -240,24 +240,24 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
               <div
                 className={
                   viewMode === 'list'
-                    ? 'px-gutter-lg pb-gutter-lg md:pt-gutter-lg md:w-72 md:shrink-0 flex items-center gap-gutter-sm'
-                    : 'px-gutter-lg pb-gutter-lg flex items-center gap-gutter-sm'
+                    ? 'px-4 pb-4 sm:px-6 sm:pb-6 md:pt-6 md:w-72 md:shrink-0 flex items-center gap-2'
+                    : 'px-4 pb-4 sm:px-6 sm:pb-6 flex items-center gap-2'
                 }
               >
                 <button
                   type="button"
                   onClick={() => openLiveDemoModal(theme)}
-                  className="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg whitespace-nowrap transition-colors duration-150 hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-1 sm:gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface dark:border dark:border-dark-outline-variant font-label text-xs sm:text-label-lg whitespace-nowrap transition-colors duration-150 hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest dark:hover:border-dark-outline cursor-pointer"
                 >
-                  <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
                   <span>Live Demo</span>
                 </button>
                 <Link
                   href={`/themes/${theme.slug}`}
-                  className="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg whitespace-nowrap transition-opacity duration-150 hover:opacity-90"
+                  className="flex-1 inline-flex items-center justify-center gap-1 sm:gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-xs sm:text-label-lg whitespace-nowrap transition-opacity duration-150 hover:opacity-90"
                 >
                   <span>View Details</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
                 </Link>
               </div>
             </motion.article>
@@ -266,7 +266,7 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
       ) : (
         <div
           id="empty-state"
-          className="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md"
+          className="rounded-lg bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md"
         >
           <Store
             className="w-8 h-8 text-light-on-surface-variant dark:text-dark-on-surface-variant"
@@ -278,7 +278,7 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest cursor-pointer"
+            className="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface dark:border dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" aria-hidden="true" />
             <span>Reset Filters</span>
@@ -292,7 +292,7 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
           {UPCOMING_CONCEPTS.map((concept) => (
             <article
               key={concept.name}
-              className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dashed border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md"
+              className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dashed dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md"
             >
               <div className="flex flex-col gap-gutter-xs">
                 <div className="flex items-center justify-between gap-2">
@@ -316,7 +316,7 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
               <button
                 type="button"
                 onClick={() => openCustomBuildModal(concept.niche)}
-                className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest cursor-pointer"
+                className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface dark:border dark:border-dark-outline-variant font-label text-label-sm hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5 text-light-primary dark:text-dark-primary" aria-hidden="true" />
                 <span>Request Early Access</span>
@@ -336,7 +336,7 @@ export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
               setShowUpcoming((prev) => !prev);
             }
           }}
-          className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg whitespace-nowrap transition-colors duration-150 hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest cursor-pointer"
+          className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-white dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-[0_1px_2px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80 dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant font-label text-label-lg whitespace-nowrap transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-dark-surface-container-highest dark:hover:border-dark-outline cursor-pointer"
         >
           <span>
             {activeCategory !== 'all' || searchQuery.trim()

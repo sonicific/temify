@@ -27,10 +27,10 @@ export function ThemeDetailClient({ theme }: { theme: ThemeItem }) {
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
       {/* Left Column: Visual Preview & Highlights */}
-      <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-        <div className="rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+      <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-6">
+        <div className="rounded-xl bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-panel)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-3 sm:p-4 flex flex-col gap-3 sm:gap-4">
           <div className="flex items-center justify-between gap-gutter-md px-gutter-xs">
             <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
               {theme.demoDomain}
@@ -38,7 +38,7 @@ export function ThemeDetailClient({ theme }: { theme: ThemeItem }) {
             <div
               role="group"
               aria-label="Preview device"
-              className="inline-flex items-center p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shrink-0"
+              className="inline-flex items-center p-1 rounded-full bg-slate-100 dark:bg-dark-surface-container-low dark:border dark:border-dark-outline-variant shrink-0"
             >
               <button
                 id="preview-desktop-btn"
@@ -75,7 +75,7 @@ export function ThemeDetailClient({ theme }: { theme: ThemeItem }) {
             id="preview-frame"
             className={`${
               device === 'mobile' ? 'aspect-[9/16] w-72 max-w-full' : 'aspect-video w-full'
-            } rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest mx-auto transition-all duration-200`}
+            } rounded-lg overflow-hidden ring-1 ring-slate-900/[0.06] dark:ring-0 dark:border dark:border-dark-outline-variant bg-slate-100 dark:bg-dark-surface-container-lowest mx-auto transition-all duration-200`}
           >
             <ThemeImage
               src={theme.imageUrl}
@@ -92,7 +92,7 @@ export function ThemeDetailClient({ theme }: { theme: ThemeItem }) {
             return (
               <article
                 key={item.title}
-                className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs"
+                className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs"
               >
                 <Icon
                   className="w-5 h-5 text-light-primary dark:text-dark-primary"
@@ -111,7 +111,7 @@ export function ThemeDetailClient({ theme }: { theme: ThemeItem }) {
       </div>
 
       {/* Right Column: Purchase & Specs Card */}
-      <aside className="lg:col-span-5 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+      <aside className="lg:col-span-5 rounded-xl bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-panel)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-5 sm:p-8 flex flex-col gap-5 sm:gap-6 lg:sticky lg:top-24">
         <div className="flex flex-col gap-gutter-sm">
           <div className="flex items-center justify-between gap-gutter-sm">
             <span className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -127,7 +127,7 @@ export function ThemeDetailClient({ theme }: { theme: ThemeItem }) {
           </p>
         </div>
 
-        <div className="flex items-center justify-between py-gutter-md border-y border-light-outline-variant dark:border-dark-outline-variant">
+        <div className="flex items-center justify-between py-gutter-md border-y border-slate-100 dark:border-dark-outline-variant/80">
           <div className="flex flex-col">
             <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
               One-Time Transfer
@@ -150,7 +150,7 @@ export function ThemeDetailClient({ theme }: { theme: ThemeItem }) {
           <button
             type="button"
             onClick={() => openReserveModal(theme)}
-            className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg whitespace-nowrap transition-opacity duration-150 hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+            className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shadow-[0_6px_18px_-4px_rgba(234,88,12,0.4)] dark:shadow-none font-label text-label-lg whitespace-nowrap transition-opacity duration-150 hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
           >
             <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Buy &amp; Transfer Store — {theme.priceLabel}</span>
@@ -158,7 +158,7 @@ export function ThemeDetailClient({ theme }: { theme: ThemeItem }) {
           <button
             type="button"
             onClick={() => openLiveDemoModal(theme)}
-            className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg whitespace-nowrap transition-colors duration-150 hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+            className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface dark:border dark:border-dark-outline-variant font-label text-label-lg whitespace-nowrap transition-colors duration-150 hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest dark:hover:border-dark-outline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
           >
             <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Open Live Demo</span>
@@ -175,7 +175,7 @@ export function ThemeDetailClient({ theme }: { theme: ThemeItem }) {
                 key={line}
                 className="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
               >
-                <CheckCircle2 className="w-4 h-4 text-success shrink-0" aria-hidden="true" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0" aria-hidden="true" />
                 <span>{line}</span>
               </li>
             ))}
