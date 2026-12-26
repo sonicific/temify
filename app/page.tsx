@@ -6,6 +6,7 @@ import { HeroActions } from '@/components/HeroActions';
 import { HeroShowcase } from '@/components/HeroShowcase';
 import { MarketplaceCatalog } from '@/components/MarketplaceCatalog';
 import { CustomBuildBanner } from '@/components/CustomBuildBanner';
+import { ScrollReveal } from '@/components/ScrollReveal';
 
 export const metadata: Metadata = {
   title: 'ShopDeck — Launch-Ready Shopify Themes & Prebuilt Stores',
@@ -136,44 +137,50 @@ export default function HomePage() {
         className="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 scroll-mt-20"
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-stretch">
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-4 sm:p-6 flex flex-col gap-2">
-            <Palette
-              className="w-5 h-5 sm:w-6 sm:h-6 text-light-primary dark:text-dark-primary"
-              aria-hidden="true"
-            />
-            <h3 className="font-headline text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface">
-              Pick Your Niche Theme
-            </h3>
-            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              Every theme is built on Shopify OS 2.0 with clean sections, fast load times, and responsive mobile layouts.
-            </p>
-          </article>
+          <ScrollReveal delay={0} className="h-full">
+            <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-4 sm:p-6 flex flex-col gap-2">
+              <Palette
+                className="w-5 h-5 sm:w-6 sm:h-6 text-light-primary dark:text-dark-primary"
+                aria-hidden="true"
+              />
+              <h3 className="font-headline text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                Pick Your Niche Theme
+              </h3>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Every theme is built on Shopify OS 2.0 with clean sections, fast load times, and responsive mobile layouts.
+              </p>
+            </article>
+          </ScrollReveal>
 
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-4 sm:p-6 flex flex-col gap-2">
-            <Zap
-              className="w-5 h-5 sm:w-6 sm:h-6 text-light-primary dark:text-dark-primary"
-              aria-hidden="true"
-            />
-            <h3 className="font-headline text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface">
-              24-Hour Store Transfer
-            </h3>
-            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              Receive direct Shopify partner ownership transfer along with theme ZIP files and pre-configured collections.
-            </p>
-          </article>
+          <ScrollReveal delay={0.08} className="h-full">
+            <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-4 sm:p-6 flex flex-col gap-2">
+              <Zap
+                className="w-5 h-5 sm:w-6 sm:h-6 text-light-primary dark:text-dark-primary"
+                aria-hidden="true"
+              />
+              <h3 className="font-headline text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                24-Hour Store Transfer
+              </h3>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Receive direct Shopify partner ownership transfer along with theme ZIP files and pre-configured collections.
+              </p>
+            </article>
+          </ScrollReveal>
 
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-4 sm:p-6 flex flex-col gap-2">
-            <Rocket
-              className="w-5 h-5 sm:w-6 sm:h-6 text-light-primary dark:text-dark-primary"
-              aria-hidden="true"
-            />
-            <h3 className="font-headline text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface">
-              Customize &amp; Launch
-            </h3>
-            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              Swap in your brand logo, connect your payment gateway, and go live with 14 days of setup support.
-            </p>
-          </article>
+          <ScrollReveal delay={0.16} className="h-full">
+            <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-4 sm:p-6 flex flex-col gap-2">
+              <Rocket
+                className="w-5 h-5 sm:w-6 sm:h-6 text-light-primary dark:text-dark-primary"
+                aria-hidden="true"
+              />
+              <h3 className="font-headline text-title-md sm:text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                Customize &amp; Launch
+              </h3>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Swap in your brand logo, connect your payment gateway, and go live with 14 days of setup support.
+              </p>
+            </article>
+          </ScrollReveal>
         </div>
       </section>
 

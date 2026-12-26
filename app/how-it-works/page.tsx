@@ -11,6 +11,7 @@ import {
 import { FAQ_ITEMS } from '@/lib/themes';
 import { getSiteUrl } from '@/lib/seo';
 import { HowItWorksCustomCta } from '@/components/HowItWorksCta';
+import { ScrollReveal } from '@/components/ScrollReveal';
 
 export const metadata: Metadata = {
   title: 'How It Works',
@@ -119,57 +120,63 @@ export default function HowItWorksPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-orange-50 dark:bg-dark-surface-container-high dark:border dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
-                <Palette className="w-5 h-5" aria-hidden="true" />
-              </span>
-              <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                Step 1
-              </span>
-            </div>
-            <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
-              Choose Your Storefront
-            </h3>
-            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              Preview live demos across niches, inspect mobile and desktop layouts, and reserve your prebuilt theme or submit a custom niche brief.
-            </p>
-          </article>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+          <ScrollReveal delay={0} className="h-full">
+            <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-5 sm:p-8 flex flex-col gap-gutter-md">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-orange-50 dark:bg-dark-surface-container-high dark:border dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
+                  <Palette className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                  Step 1
+                </span>
+              </div>
+              <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                Choose Your Storefront
+              </h3>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Preview live demos across niches, inspect mobile and desktop layouts, and reserve your prebuilt theme or submit a custom niche brief.
+              </p>
+            </article>
+          </ScrollReveal>
 
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-orange-50 dark:bg-dark-surface-container-high dark:border dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
-                <Zap className="w-5 h-5" aria-hidden="true" />
-              </span>
-              <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                Step 2
-              </span>
-            </div>
-            <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
-              24-Hour Partner Transfer
-            </h3>
-            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              We initiate an official Shopify Partner store transfer to your email, complete with theme ZIP backup, curated products, and navigation menus.
-            </p>
-          </article>
+          <ScrollReveal delay={0.08} className="h-full">
+            <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-5 sm:p-8 flex flex-col gap-gutter-md">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-orange-50 dark:bg-dark-surface-container-high dark:border dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
+                  <Zap className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                  Step 2
+                </span>
+              </div>
+              <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                24-Hour Partner Transfer
+              </h3>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                We initiate an official Shopify Partner store transfer to your email, complete with theme ZIP backup, curated products, and navigation menus.
+              </p>
+            </article>
+          </ScrollReveal>
 
-          <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-orange-50 dark:bg-dark-surface-container-high dark:border dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
-                <Rocket className="w-5 h-5" aria-hidden="true" />
-              </span>
-              <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                Step 3
-              </span>
-            </div>
-            <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
-              Brand &amp; Go Live
-            </h3>
-            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              Connect your custom domain and payment gateway, adjust colors or copy in Shopify&apos;s visual editor, and launch with 14 days of support.
-            </p>
-          </article>
+          <ScrollReveal delay={0.16} className="h-full">
+            <article className="h-full rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-5 sm:p-8 flex flex-col gap-gutter-md">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-orange-50 dark:bg-dark-surface-container-high dark:border dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">
+                  <Rocket className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                  Step 3
+                </span>
+              </div>
+              <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                Brand &amp; Go Live
+              </h3>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Connect your custom domain and payment gateway, adjust colors or copy in Shopify&apos;s visual editor, and launch with 14 days of support.
+              </p>
+            </article>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -270,23 +277,22 @@ export default function HowItWorksPage() {
           Frequently Asked Questions
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-          {FAQ_ITEMS.map((item) => (
-            <details
-              key={item.question}
-              className="group rounded-lg bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-gutter-lg"
-            >
-              <summary className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer flex items-center justify-between gap-gutter-md">
-                <span>{item.question}</span>
-                <ChevronDown
-                  className="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 transition-transform duration-150 group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pt-gutter-sm text-pretty">
-                {item.answer}
-              </p>
-            </details>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {FAQ_ITEMS.map((item, idx) => (
+            <ScrollReveal key={item.question} delay={idx * 0.05}>
+              <details className="group rounded-lg bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-card)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant p-5 sm:p-6">
+                <summary className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface cursor-pointer flex items-center justify-between gap-gutter-md">
+                  <span>{item.question}</span>
+                  <ChevronDown
+                    className="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 transition-transform duration-150 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pt-gutter-sm text-pretty">
+                  {item.answer}
+                </p>
+              </details>
+            </ScrollReveal>
           ))}
         </div>
       </section>

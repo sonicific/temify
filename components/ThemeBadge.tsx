@@ -29,7 +29,7 @@ export function ThemeBadge({
   const styles = BADGE_STYLES[variant];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label text-label-sm shrink-0 whitespace-nowrap ${styles.pill}`}
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-label text-[11px] leading-4 shrink-0 whitespace-nowrap ${styles.pill}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${styles.dot}`} aria-hidden="true" />
       <span>{label}</span>

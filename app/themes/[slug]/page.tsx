@@ -6,6 +6,7 @@ import { getRelatedThemes, getThemeBySlug, THEMES } from '@/lib/themes';
 import { getSiteUrl } from '@/lib/seo';
 import { ThemeDetailClient } from '@/components/ThemeDetailClient';
 import { ThemeImage } from '@/components/ThemeImage';
+import { ScrollReveal } from '@/components/ScrollReveal';
 
 export function generateStaticParams() {
   return THEMES.map((theme) => ({ slug: theme.slug }));
@@ -129,42 +130,45 @@ export default async function ThemeDetailPage({
 
       {/* Related Themes */}
       <section className="max-w-7xl mx-auto px-3.5 sm:px-6 pb-8 sm:pb-section pt-4 sm:pt-6 flex flex-col gap-4 sm:gap-6">
-        <div className="flex items-center justify-between gap-gutter-md">
-          <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
-            Similar Niche Themes
-          </h2>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline whitespace-nowrap"
-          >
-            <span>View All</span>
-            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          {related.map((item) => (
+        <ScrollReveal>
+          <div className="flex items-center justify-between gap-gutter-md">
+            <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+              Similar Niche Themes
+            </h2>
             <Link
-              key={item.slug}
-              href={`/themes/${item.slug}`}
-              className="rounded-lg bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant dark:hover:border-dark-outline p-gutter-md flex items-center gap-gutter-md transition-all duration-150 hover:-translate-y-0.5"
+              href="/"
+              className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline whitespace-nowrap"
             >
-              <div className="w-24 h-16 rounded-sm overflow-hidden shrink-0 bg-slate-100 dark:bg-dark-surface-container-lowest">
-                <ThemeImage
-                  src={item.imageUrl}
-                  alt={`${item.name} preview`}
-                  fallbackTitle={item.name}
-                />
-              </div>
-              <div className="flex flex-col gap-gutter-xs min-w-0">
-                <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate">
-                  {item.name}
-                </span>
-                <span className="font-body text-body-md text-light-primary dark:text-dark-primary tabular-nums truncate">
-                  {item.priceLabel} · {item.metricLabel}
-                </span>
-              </div>
+              <span>View All</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </Link>
+          </div>
+        </ScrollReveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+          {related.map((item, idx) => (
+            <ScrollReveal key={item.slug} delay={idx * 0.06}>
+              <Link
+                href={`/themes/${item.slug}`}
+                className="rounded-lg bg-light-surface-container dark:bg-dark-surface-container shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] ring-1 ring-slate-900/[0.04] dark:shadow-none dark:ring-0 dark:border dark:border-dark-outline-variant dark:hover:border-dark-outline p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 transition-all duration-150 hover:-translate-y-0.5"
+              >
+                <div className="w-24 h-16 rounded-sm overflow-hidden shrink-0 bg-slate-100 dark:bg-dark-surface-container-lowest">
+                  <ThemeImage
+                    src={item.imageUrl}
+                    alt={`${item.name} preview`}
+                    fallbackTitle={item.name}
+                  />
+                </div>
+                <div className="flex flex-col gap-0.5 min-w-0">
+                  <span className="font-headline font-bold text-title-md text-light-on-surface dark:text-dark-on-surface [text-shadow:0_1px_1px_rgba(15,23,42,0.08)] dark:[text-shadow:0_1px_10px_rgba(255,255,255,0.12)] truncate">
+                    {item.name}
+                  </span>
+                  <span className="font-body text-body-md text-light-primary dark:text-dark-primary tabular-nums truncate">
+                    {item.priceLabel} · {item.metricLabel}
+                  </span>
+                </div>
+              </Link>
+            </ScrollReveal>
           ))}
         </div>
       </section>
