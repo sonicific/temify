@@ -15,7 +15,7 @@ export interface ReservationRecord {
   createdAt: string;
 }
 
-interface TemifyContextValue {
+interface ShopDeckContextValue {
   isDark: boolean;
   toggleTheme: () => void;
   openCustomBuildModal: (presetNiche?: string) => void;
@@ -33,23 +33,56 @@ interface TemifyContextValue {
   closeLiveDemoModal: () => void;
 }
 
-const TemifyContext = createContext<TemifyContextValue | null>(null);
+const ShopDeckContext = createContext<ShopDeckContextValue | null>(null);
 
-const STORAGE_THEME_KEY = 'temify_color_theme';
-const STORAGE_ORDERS_KEY = 'temify_reservations';
+const STORAGE_THEME_KEY = 'shopdeck_color_theme';
+const STORAGE_ORDERS_KEY = 'shopdeck_reservations';
 
 const themeListeners = new Set<() => void>();
-let cachedThemeSnapshot = true;
+let cachedThemeSnapshot: boolean | null = null;
 
 function subscribeTheme(callback: () => void) {
   themeListeners.add(callback);
+
+  let mediaQuery: MediaQueryList | null = null;
+  const onMediaChange = () => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_THEME_KEY);
+      if (!saved) {
+        cachedThemeSnapshot = null;
+        callback();
+      }
+    } catch {
+      cachedThemeSnapshot = null;
+      callback();
+    }
+  };
+  const onStorageChange = (e: StorageEvent) => {
+    if (e.key === STORAGE_THEME_KEY) {
+      cachedThemeSnapshot = null;
+      callback();
+    }
+  };
+
+  if (typeof window !== 'undefined') {
+    mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    mediaQuery.addEventListener('change', onMediaChange);
+    window.addEventListener('storage', onStorageChange);
+  }
+
   return () => {
     themeListeners.delete(callback);
+    if (mediaQuery) {
+      mediaQuery.removeEventListener('change', onMediaChange);
+    }
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('storage', onStorageChange);
+    }
   };
 }
 
 function getThemeSnapshot(): boolean {
-  if (typeof window === 'undefined') return true;
+  if (typeof window === 'undefined') return false;
   try {
     const saved = window.localStorage.getItem(STORAGE_THEME_KEY);
     if (saved === 'light') {
@@ -63,11 +96,17 @@ function getThemeSnapshot(): boolean {
   } catch {
     // Ignore storage read errors
   }
-  return cachedThemeSnapshot;
+
+  if (cachedThemeSnapshot !== null) {
+    return cachedThemeSnapshot;
+  }
+
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return prefersDark;
 }
 
 function getServerThemeSnapshot(): boolean {
-  return true;
+  return false;
 }
 
 function notifyThemeListeners() {
@@ -109,7 +148,7 @@ function notifyOrderListeners() {
   orderListeners.forEach((cb) => cb());
 }
 
-export function TemifyProvider({ children }: { children: React.ReactNode }) {
+export function ShopDeckProvider({ children }: { children: React.ReactNode }) {
   const isDark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
   const reservations = useSyncExternalStore(
     subscribeOrders,
@@ -193,7 +232,7 @@ export function TemifyProvider({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <TemifyContext.Provider
+    <ShopDeckContext.Provider
       value={{
         isDark,
         toggleTheme,
@@ -213,14 +252,14 @@ export function TemifyProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-    </TemifyContext.Provider>
+    </ShopDeckContext.Provider>
   );
 }
 
-export function useTemify() {
-  const ctx = useContext(TemifyContext);
+export function useShopDeck() {
+  const ctx = useContext(ShopDeckContext);
   if (!ctx) {
-    throw new Error('useTemify must be used inside TemifyProvider');
+    throw new Error('useShopDeck must be used inside ShopDeckProvider');
   }
   return ctx;
 }

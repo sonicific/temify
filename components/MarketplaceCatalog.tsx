@@ -25,7 +25,7 @@ import {
   type ThemeCategory,
   type ThemeItem,
 } from '@/lib/themes';
-import { useTemify } from './TemifyProvider';
+import { useShopDeck } from './ShopDeckProvider';
 import { ThemeImage } from './ThemeImage';
 import { ThemeBadge } from './ThemeBadge';
 import { ScrollReveal } from './ScrollReveal';
@@ -39,7 +39,7 @@ const FILTER_ICONS = {
 } as const;
 
 export function MarketplaceCatalog({ themes }: { themes: ThemeItem[] }) {
-  const { openLiveDemoModal, openCustomBuildModal } = useTemify();
+  const { openLiveDemoModal, openCustomBuildModal } = useShopDeck();
   const prefersReduced = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<ThemeCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');

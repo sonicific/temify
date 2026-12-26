@@ -1,12 +1,19 @@
 import type { Metadata } from 'next';
 import { Red_Hat_Text, Instrument_Sans, Red_Hat_Mono } from 'next/font/google';
 import './globals.css';
-import { TemifyProvider } from '@/components/TemifyProvider';
+import { ShopDeckProvider } from '@/components/ShopDeckProvider';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
-import { TemifyModals } from '@/components/TemifyModals';
-import { HERO_SHOWCASE_IMAGE } from '@/lib/themes';
-import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from '@/lib/seo';
+import { ShopDeckModals } from '@/components/ShopDeckModals';
+import {
+  getRequestSiteUrl,
+  OG_IMAGE_PATH,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+} from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
 
 const redHatText = Red_Hat_Text({
   subsets: ['latin'],
@@ -29,67 +36,83 @@ const redHatMono = Red_Hat_Mono({
   display: 'swap',
 });
 
-const siteUrl = getSiteUrl();
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = await getRequestSiteUrl();
+  const ogImageUrl = `${siteUrl}${OG_IMAGE_PATH}`;
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
-    template: `%s — ${SITE_NAME}`,
-  },
-  description: SITE_DESCRIPTION,
-  keywords: [
-    'Shopify themes',
-    'prebuilt Shopify stores',
-    'Shopify OS 2.0',
-    'turnkey ecommerce store',
-    'niche Shopify storefronts',
-    'custom Shopify build',
-  ],
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    type: 'website',
-    siteName: SITE_NAME,
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+      template: `%s — ${SITE_NAME}`,
+    },
     description: SITE_DESCRIPTION,
-    url: siteUrl,
-    images: [
-      {
-        url: HERO_SHOWCASE_IMAGE,
-        width: 1200,
-        height: 675,
-        alt: 'Temify Shopify storefront displayed on desktop and mobile devices',
-      },
+    keywords: [
+      'Shopify themes',
+      'prebuilt Shopify stores',
+      'Shopify OS 2.0',
+      'turnkey ecommerce store',
+      'niche Shopify storefronts',
+      'custom Shopify build',
     ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
-    description: SITE_DESCRIPTION,
-    images: [HERO_SHOWCASE_IMAGE],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    icons: {
+      icon: [
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+        { url: '/favicon.ico', sizes: 'any' },
+      ],
+      shortcut: ['/favicon.ico'],
+      apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    },
+    alternates: {
+      canonical: '/',
+    },
+    openGraph: {
+      type: 'website',
+      siteName: SITE_NAME,
+      title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+      description: SITE_DESCRIPTION,
+      url: siteUrl,
+      images: [
+        {
+          url: ogImageUrl,
+          secureUrl: ogImageUrl,
+          width: 1200,
+          height: 630,
+          type: 'image/png',
+          alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+      description: SITE_DESCRIPTION,
+      images: [ogImageUrl],
+    },
+    robots: {
       index: true,
       follow: true,
-      'max-snippet': -1,
-      'max-image-preview': 'large',
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-snippet': -1,
+        'max-image-preview': 'large',
+      },
     },
-  },
-};
+  };
+}
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const siteUrl = await getRequestSiteUrl();
+
   const organizationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE_NAME,
     url: siteUrl,
     description: SITE_DESCRIPTION,
-    logo: HERO_SHOWCASE_IMAGE,
+    logo: `${siteUrl}/apple-touch-icon.png`,
   };
 
   const websiteJsonLd = {
@@ -104,12 +127,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     },
   };
 
+  const themeInitScript = `(function(){try{var t=localStorage.getItem('shopdeck_color_theme');var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
+
   return (
     <html
       lang="en"
-      className={`dark ${redHatText.variable} ${instrumentSans.variable} ${redHatMono.variable}`}
+      className={`${redHatText.variable} ${instrumentSans.variable} ${redHatMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
         className="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface min-h-screen flex flex-col antialiased"
         suppressHydrationWarning
@@ -120,12 +148,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: JSON.stringify([organizationJsonLd, websiteJsonLd]),
           }}
         />
-        <TemifyProvider>
+        <ShopDeckProvider>
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
-          <TemifyModals />
-        </TemifyProvider>
+          <ShopDeckModals />
+        </ShopDeckProvider>
       </body>
     </html>
   );

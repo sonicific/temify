@@ -1,10 +1,10 @@
 'use client';
 
 import { ArrowRight, PencilRuler } from 'lucide-react';
-import { useTemify } from './TemifyProvider';
+import { useShopDeck } from './ShopDeckProvider';
 
 export function HeroActions() {
-  const { openCustomBuildModal } = useTemify();
+  const { openCustomBuildModal } = useShopDeck();
 
   return (
     <div className="flex flex-wrap items-center gap-2.5 sm:gap-4">

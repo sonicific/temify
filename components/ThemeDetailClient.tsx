@@ -12,7 +12,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import type { ThemeItem } from '@/lib/themes';
-import { useTemify } from './TemifyProvider';
+import { useShopDeck } from './ShopDeckProvider';
 import { ThemeImage } from './ThemeImage';
 import { ThemeBadge } from './ThemeBadge';
 
@@ -23,7 +23,7 @@ const HIGHLIGHT_ICONS = {
 } as const;
 
 export function ThemeDetailClient({ theme }: { theme: ThemeItem }) {
-  const { openReserveModal, openLiveDemoModal } = useTemify();
+  const { openReserveModal, openLiveDemoModal } = useShopDeck();
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
 
   return (

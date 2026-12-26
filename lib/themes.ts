@@ -433,7 +433,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Are there any recurring fees for the theme?',
     answer:
-      'No. Every Temify theme is a one-time purchase with full ownership of the store and theme ZIP backup. You only pay your standard Shopify plan directly to Shopify.',
+      'No. Every ShopDeck theme is a one-time purchase with full ownership of the store and theme ZIP backup. You only pay your standard Shopify plan directly to Shopify.',
   },
   {
     question: 'What is included with every prebuilt theme?',

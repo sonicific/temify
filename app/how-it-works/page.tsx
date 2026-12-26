@@ -7,30 +7,59 @@ import {
   Rocket,
   CheckCircle2,
 } from 'lucide-react';
-import { FAQ_ITEMS } from '@/lib/themes';
-import { getSiteUrl } from '@/lib/seo';
+import { getRequestSiteUrl, OG_IMAGE_PATH, SITE_NAME } from '@/lib/seo';
 import { HowItWorksCustomCta } from '@/components/HowItWorksCta';
-import { FaqSection } from '@/components/FaqSection';
+import { CustomBuildBanner } from '@/components/CustomBuildBanner';
 import { ScrollReveal } from '@/components/ScrollReveal';
 
-export const metadata: Metadata = {
-  title: 'How It Works',
-  description:
-    'Learn how Temify delivers prebuilt Shopify OS 2.0 themes in 24 hours via official Shopify Partner transfer, plus custom niche store builds and FAQ.',
-  alternates: {
-    canonical: '/how-it-works',
-  },
-};
+const HOW_IT_WORKS_DESCRIPTION =
+  'Learn how ShopDeck delivers prebuilt Shopify OS 2.0 themes in 24 hours via official Shopify Partner transfer, plus custom niche store builds.';
 
-export default function HowItWorksPage() {
-  const siteUrl = getSiteUrl();
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = await getRequestSiteUrl();
+  const ogImageUrl = `${siteUrl}${OG_IMAGE_PATH}`;
+
+  return {
+    title: 'How It Works',
+    description: HOW_IT_WORKS_DESCRIPTION,
+    alternates: {
+      canonical: '/how-it-works',
+    },
+    openGraph: {
+      type: 'website',
+      siteName: SITE_NAME,
+      title: `How It Works — ${SITE_NAME}`,
+      description: HOW_IT_WORKS_DESCRIPTION,
+      url: `${siteUrl}/how-it-works`,
+      images: [
+        {
+          url: ogImageUrl,
+          secureUrl: ogImageUrl,
+          width: 1200,
+          height: 630,
+          type: 'image/png',
+          alt: `How It Works — ${SITE_NAME}`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `How It Works — ${SITE_NAME}`,
+      description: HOW_IT_WORKS_DESCRIPTION,
+      images: [ogImageUrl],
+    },
+  };
+}
+
+export default async function HowItWorksPage() {
+  const siteUrl = await getRequestSiteUrl();
 
   const howToJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'How to launch a Temify prebuilt Shopify store in 24 hours',
+    name: 'How to launch a ShopDeck prebuilt Shopify store in 24 hours',
     description:
-      'Every Temify theme ships as a complete Shopify storefront transferred directly to your account.',
+      'Every ShopDeck theme ships as a complete Shopify storefront transferred directly to your account.',
     totalTime: 'PT24H',
     step: [
       {
@@ -54,19 +83,6 @@ export default function HowItWorksPage() {
     ],
   };
 
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
-
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -81,7 +97,7 @@ export default function HowItWorksPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([howToJsonLd, faqJsonLd, breadcrumbJsonLd]),
+          __html: JSON.stringify([howToJsonLd, breadcrumbJsonLd]),
         }}
       />
 
@@ -93,7 +109,7 @@ export default function HowItWorksPage() {
               From Theme Pick to Live Store in 24 Hours
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              Every Temify theme ships as a complete, conversion-ready Shopify storefront—transferred directly to your Shopify account with zero coding required.
+              Every ShopDeck theme ships as a complete, conversion-ready Shopify storefront—transferred directly to your Shopify account with zero coding required.
             </p>
           </div>
 
@@ -271,8 +287,8 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <FaqSection compact />
+      {/* Custom Build CTA */}
+      <CustomBuildBanner />
     </>
   );
 }

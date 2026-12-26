@@ -1,11 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, MessageCircleQuestion, Sparkles } from 'lucide-react';
+import { ChevronDown, MessageCircleQuestion } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { FAQ_ITEMS } from '@/lib/themes';
 import { ScrollReveal } from './ScrollReveal';
-import { useTemify } from './TemifyProvider';
 
 interface FaqSectionProps {
   compact?: boolean;
@@ -14,7 +13,6 @@ interface FaqSectionProps {
 export function FaqSection({ compact = false }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const prefersReducedMotion = useReducedMotion();
-  const { openCustomBuildModal } = useTemify();
 
   const handleToggle = (idx: number) => {
     setOpenIndex((prev) => (prev === idx ? null : idx));
@@ -112,18 +110,6 @@ export function FaqSection({ compact = false }: FaqSectionProps) {
             );
           })}
         </div>
-
-        {/* Centered Bottom Link */}
-        <ScrollReveal delay={0.12} className="flex justify-center pt-1">
-          <button
-            type="button"
-            onClick={() => openCustomBuildModal()}
-            className="inline-flex items-center gap-1.5 text-label-md font-label text-light-primary dark:text-dark-primary hover:underline underline-offset-4 cursor-pointer"
-          >
-            <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Need something specific? Request a custom build</span>
-          </button>
-        </ScrollReveal>
       </div>
     </section>
   );

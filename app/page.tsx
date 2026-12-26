@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { BadgeCheck, Zap, Star, Palette, Rocket } from 'lucide-react';
 import { THEMES, FAQ_ITEMS } from '@/lib/themes';
-import { getSiteUrl, SITE_DESCRIPTION } from '@/lib/seo';
+import { getRequestSiteUrl, OG_IMAGE_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from '@/lib/seo';
 import { HeroActions } from '@/components/HeroActions';
 import { HeroShowcase } from '@/components/HeroShowcase';
 import { MarketplaceCatalog } from '@/components/MarketplaceCatalog';
@@ -9,21 +9,49 @@ import { CustomBuildBanner } from '@/components/CustomBuildBanner';
 import { FaqSection } from '@/components/FaqSection';
 import { ScrollReveal } from '@/components/ScrollReveal';
 
-export const metadata: Metadata = {
-  title: 'Temify — Launch-Ready Shopify Themes & Prebuilt Stores',
-  description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: '/',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = await getRequestSiteUrl();
+  const ogImageUrl = `${siteUrl}${OG_IMAGE_PATH}`;
 
-export default function HomePage() {
-  const siteUrl = getSiteUrl();
+  return {
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+    alternates: {
+      canonical: '/',
+    },
+    openGraph: {
+      type: 'website',
+      siteName: SITE_NAME,
+      title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+      description: SITE_DESCRIPTION,
+      url: siteUrl,
+      images: [
+        {
+          url: ogImageUrl,
+          secureUrl: ogImageUrl,
+          width: 1200,
+          height: 630,
+          type: 'image/png',
+          alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+      description: SITE_DESCRIPTION,
+      images: [ogImageUrl],
+    },
+  };
+}
+
+export default async function HomePage() {
+  const siteUrl = await getRequestSiteUrl();
 
   const itemListJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Temify Prebuilt Shopify OS 2.0 Themes',
+    name: 'ShopDeck Prebuilt Shopify OS 2.0 Themes',
     description: SITE_DESCRIPTION,
     numberOfItems: THEMES.length,
     itemListElement: THEMES.map((theme, idx) => ({
@@ -36,7 +64,7 @@ export default function HomePage() {
         description: theme.shortDescription,
         image: `${siteUrl}${theme.imageUrl}`,
         category: theme.niche,
-        brand: { '@type': 'Brand', name: 'Temify' },
+        brand: { '@type': 'Brand', name: 'ShopDeck' },
         offers: {
           '@type': 'Offer',
           price: theme.price,

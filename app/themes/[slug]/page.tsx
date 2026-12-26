@@ -2,15 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { getRelatedThemes, getThemeBySlug, THEMES } from '@/lib/themes';
-import { getSiteUrl } from '@/lib/seo';
+import { getRelatedThemes, getThemeBySlug } from '@/lib/themes';
+import { getRequestSiteUrl, OG_IMAGE_PATH } from '@/lib/seo';
 import { ThemeDetailClient } from '@/components/ThemeDetailClient';
 import { ThemeImage } from '@/components/ThemeImage';
 import { ScrollReveal } from '@/components/ScrollReveal';
-
-export function generateStaticParams() {
-  return THEMES.map((theme) => ({ slug: theme.slug }));
-}
 
 export async function generateMetadata({
   params,
@@ -22,7 +18,8 @@ export async function generateMetadata({
   if (!theme) {
     return { title: 'Theme Not Found' };
   }
-  const siteUrl = getSiteUrl();
+  const siteUrl = await getRequestSiteUrl();
+  const ogImageUrl = `${siteUrl}${OG_IMAGE_PATH}?slug=${theme.slug}`;
   return {
     title: `${theme.name} — ${theme.niche} Shopify Theme`,
     description: theme.fullDescription,
@@ -31,14 +28,16 @@ export async function generateMetadata({
     },
     openGraph: {
       type: 'website',
-      title: `${theme.name} — Theme Detail — Temify`,
+      title: `${theme.name} — Theme Detail — ShopDeck`,
       description: theme.fullDescription,
       url: `${siteUrl}/themes/${theme.slug}`,
       images: [
         {
-          url: theme.imageUrl,
+          url: ogImageUrl,
+          secureUrl: ogImageUrl,
           width: 1200,
-          height: 675,
+          height: 630,
+          type: 'image/png',
           alt: theme.imageAlt,
         },
       ],
@@ -47,7 +46,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: `${theme.name} — ${theme.niche} Shopify Theme`,
       description: theme.fullDescription,
-      images: [theme.imageUrl],
+      images: [ogImageUrl],
     },
   };
 }
@@ -64,7 +63,7 @@ export default async function ThemeDetailPage({
   }
 
   const related = getRelatedThemes(theme);
-  const siteUrl = getSiteUrl();
+  const siteUrl = await getRequestSiteUrl();
 
   const productJsonLd = {
     '@context': 'https://schema.org',
@@ -74,7 +73,7 @@ export default async function ThemeDetailPage({
     image: `${siteUrl}${theme.imageUrl}`,
     category: theme.niche,
     sku: `SD-${theme.slug.toUpperCase()}`,
-    brand: { '@type': 'Brand', name: 'Temify' },
+    brand: { '@type': 'Brand', name: 'ShopDeck' },
     offers: {
       '@type': 'Offer',
       price: theme.price,

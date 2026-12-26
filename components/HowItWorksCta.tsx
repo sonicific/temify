@@ -1,10 +1,10 @@
 'use client';
 
 import { Sparkles } from 'lucide-react';
-import { useTemify } from './TemifyProvider';
+import { useShopDeck } from './ShopDeckProvider';
 
 export function HowItWorksCustomCta() {
-  const { openCustomBuildModal } = useTemify();
+  const { openCustomBuildModal } = useShopDeck();
 
   return (
     <button
